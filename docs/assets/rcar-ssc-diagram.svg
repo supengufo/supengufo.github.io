@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="ssc-svg-title ssc-svg-desc">
+  <title id="ssc-svg-title">Semantic Scan Context 原理流程图</title>
+  <desc id="ssc-svg-desc">三段式流程图：三维激光雷达点云与六类静态语义输入，经极坐标环扇区网格编码为几何与语义联合描述子矩阵，再经由粗到精分层检索与三路加权相似性度量完成闭环重定位判定。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#d92d20" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      .bg { fill: #0e1117; }
+      .panel { fill: #12161f; stroke: #232a36; stroke-width: 1; }
+      .subbox { fill: #0c0f15; stroke: #2a3342; stroke-width: 1; }
+      .verdict { fill: #171215; stroke: #d92d20; stroke-width: 1.1; }
+      .head { font-family: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 600; fill: #f8fafc; letter-spacing: -0.01em; }
+      .sub { font-family: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 400; fill: #9ca3af; }
+      .label { font-family: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 500; fill: #e2e8f0; }
+      .label-red { font-family: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; }
+      .hair { fill: none; stroke: #2a3342; stroke-width: 1; }
+      .hair-mid { fill: none; stroke: #475569; stroke-width: 1; }
+      .hair-bright { fill: none; stroke: #cbd5e1; stroke-width: 1.1; }
+      .conn { fill: none; stroke: #94a3b8; stroke-width: 1.1; }
+      .conn-red { fill: none; stroke: #d92d20; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="329" rx="3" stroke="#222936" stroke-width="1" />
+
+  <!-- Stage 1: Input (3D LiDAR + 6 Static Semantic Classes) -->
+  <rect class="panel" x="20" y="20" width="270" height="290" rx="2" />
+  <text class="head" x="38" y="46">3D LiDAR + Static Semantics</text>
+  <text class="sub" x="38" y="64">输入点云与 6 类静态语义标签</text>
+
+  <!-- Stylized 3D LiDAR Scan Field -->
+  <g transform="translate(155, 148)">
+    <!-- Perspective ground scan rings -->
+    <ellipse class="hair" cx="0" cy="8" rx="104" ry="44" />
+    <ellipse class="hair" cx="0" cy="8" rx="74" ry="31" />
+    <ellipse class="hair" cx="0" cy="8" rx="44" ry="18" />
+    <line class="hair" x1="-108" y1="8" x2="108" y2="8" />
+    <line class="hair" x1="0" y1="-38" x2="0" y2="54" />
+    <!-- Sensor origin -->
+    <circle cx="0" cy="8" r="3" fill="#f8fafc" />
+    <circle cx="0" cy="8" r="6" fill="none" stroke="#64748b" stroke-width="0.9" />
+
+    <!-- Building facade wireframe (right-back) -->
+    <path d="M 46 -22 L 88 -12 L 88 12 L 46 2 Z" fill="rgba(148,163,184,0.09)" stroke="#94a3b8" stroke-width="1" />
+    <!-- Trunks & Poles vertical stems -->
+    <line x1="-64" y1="16" x2="-64" y2="-18" stroke="#cbd5e1" stroke-width="1.3" />
+    <circle cx="-64" cy="-21" r="2.2" fill="#e2e8f0" />
+    <line x1="-34" y1="-8" x2="-34" y2="-32" stroke="#94a3b8" stroke-width="1.1" />
+    <rect x="-38" y="-36" width="8" height="5" fill="none" stroke="#f8fafc" stroke-width="1" />
+    <line x1="22" y1="26" x2="22" y2="0" stroke="#cbd5e1" stroke-width="1.3" />
+    <circle cx="22" cy="-3" r="2.2" fill="#e2e8f0" />
+
+    <!-- Sparse semantic LiDAR return points -->
+    <g fill="#cbd5e1">
+      <circle cx="-78" cy="4" r="1.5" /><circle cx="-72" cy="-6" r="1.4" />
+      <circle cx="-54" cy="24" r="1.6" /><circle cx="-46" cy="20" r="1.4" />
+      <circle cx="-18" cy="34" r="1.5" /><circle cx="14" cy="-24" r="1.5" />
+      <circle cx="34" cy="-16" r="1.4" /><circle cx="58" cy="24" r="1.5" />
+      <circle cx="74" cy="14" r="1.6" /><circle cx="-24" cy="-18" r="1.4" />
+      <circle cx="66" cy="-4" r="1.5" /><circle cx="52" cy="8" r="1.4" />
+    </g>
+    <!-- Road / sidewalk trajectory dashes -->
+    <path d="M -86 24 Q -10 12 82 -2" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- 6 Static Semantic Classes Legend -->
+  <line class="hair" x1="38" y1="224" x2="272" y2="224" />
+  <text class="sub" x="38" y="246">Trunks · Poles · Traffic Signs</text>
+  <text class="sub" x="38" y="266">Buildings · Roads · Sidewalks</text>
+  <text class="sub" x="38" y="290">树干·杆状物·交通标志·建筑·道路·人行道</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line class="conn" x1="290" y1="165" x2="318" y2="165" marker-end="url(#arrow)" />
+
+  <!-- Stage 2: Semantic Scan Context Encoding -->
+  <rect class="panel" x="320" y="20" width="320" height="290" rx="2" />
+  <text class="head" x="338" y="46">Semantic Scan Context</text>
+  <text class="sub" x="338" y="64">极坐标网格编码与几何语义联合描述子</text>
+
+  <!-- Left: Polar Concentric Rings x Sectors -->
+  <g transform="translate(404, 166)">
+    <circle class="hair-mid" cx="0" cy="0" r="64" />
+    <circle class="hair" cx="0" cy="0" r="48" />
+    <circle class="hair" cx="0" cy="0" r="32" />
+    <circle class="hair" cx="0" cy="0" r="16" />
+    <!-- 12 radial sector dividers -->
+    <line class="hair" x1="-64" y1="0" x2="64" y2="0" />
+    <line class="hair" x1="0" y1="-64" x2="0" y2="64" />
+    <line class="hair" x1="-55.4" y1="-32" x2="55.4" y2="32" />
+    <line class="hair" x1="-32" y1="-55.4" x2="32" y2="55.4" />
+    <line class="hair" x1="32" y1="-55.4" x2="-32" y2="55.4" />
+    <line class="hair" x1="55.4" y1="-32" x2="-55.4" y2="32" />
+    <!-- Highlighted polar bin (Ring r, Sector s) -->
+    <path d="M 27.7 -16 A 32 32 0 0 1 32 0 L 48 0 A 48 48 0 0 0 41.6 -24 Z" fill="rgba(217,45,32,0.28)" stroke="#d92d20" stroke-width="1.2" />
+    <circle cx="0" cy="0" r="2.2" fill="#f8fafc" />
+  </g>
+  <text class="sub" x="360" y="256">Rings × Sectors</text>
+  <text class="sub" x="366" y="274">极坐标环扇区</text>
+
+  <!-- Polar-to-Matrix Projection Line -->
+  <line class="conn" x1="472" y1="166" x2="496" y2="166" marker-end="url(#arrow)" />
+
+  <!-- Right: Descriptor Matrix (Nr x Ns) -->
+  <g transform="translate(502, 114)">
+    <rect x="0" y="0" width="120" height="96" fill="#0b0e13" stroke="#475569" stroke-width="1" />
+    <!-- Matrix cells encoding geometry height + semantic density -->
+    <g stroke="#1e2530" stroke-width="0.8">
+      <!-- Row 0 -->
+      <rect x="0" y="0" width="15" height="19.2" fill="#18202c" />
+      <rect x="15" y="0" width="15" height="19.2" fill="#283548" />
+      <rect x="30" y="0" width="15" height="19.2" fill="#141a24" />
+      <rect x="45" y="0" width="15" height="19.2" fill="#3a4a63" />
+      <rect x="60" y="0" width="15" height="19.2" fill="#1d2635" />
+      <rect x="75" y="0" width="15" height="19.2" fill="#2c3a4f" />
+      <rect x="90" y="0" width="15" height="19.2" fill="#161c27" />
+      <rect x="105" y="0" width="15" height="19.2" fill="#222d3e" />
+      <!-- Row 1 -->
+      <rect x="0" y="19.2" width="15" height="19.2" fill="#263245" />
+      <rect x="15" y="19.2" width="15" height="19.2" fill="#475569" />
+      <rect x="30" y="19.2" width="15" height="19.2" fill="#2b384c" />
+      <rect x="45" y="19.2" width="15" height="19.2" fill="#18202c" />
+      <rect x="60" y="19.2" width="15" height="19.2" fill="#64748b" />
+      <rect x="75" y="19.2" width="15" height="19.2" fill="#283548" />
+      <rect x="90" y="19.2" width="15" height="19.2" fill="#3b4c66" />
+      <rect x="105" y="19.2" width="15" height="19.2" fill="#1a2230" />
+      <!-- Row 2 (active highlighted bin) -->
+      <rect x="0" y="38.4" width="15" height="19.2" fill="#151b26" />
+      <rect x="15" y="38.4" width="15" height="19.2" fill="#334155" />
+      <rect x="30" y="38.4" width="15" height="19.2" fill="#d92d20" fill-opacity="0.42" stroke="#d92d20" stroke-width="1" />
+      <rect x="45" y="38.4" width="15" height="19.2" fill="#475569" />
+      <rect x="60" y="38.4" width="15" height="19.2" fill="#243042" />
+      <rect x="75" y="38.4" width="15" height="19.2" fill="#52627a" />
+      <rect x="90" y="38.4" width="15" height="19.2" fill="#1d2635" />
+      <rect x="105" y="38.4" width="15" height="19.2" fill="#334155" />
+      <!-- Row 3 -->
+      <rect x="0" y="57.6" width="15" height="19.2" fill="#334155" />
+      <rect x="15" y="57.6" width="15" height="19.2" fill="#1b2432" />
+      <rect x="30" y="57.6" width="15" height="19.2" fill="#283548" />
+      <rect x="45" y="57.6" width="15" height="19.2" fill="#64748b" />
+      <rect x="60" y="57.6" width="15" height="19.2" fill="#38475e" />
+      <rect x="75" y="57.6" width="15" height="19.2" fill="#18202c" />
+      <rect x="90" y="57.6" width="15" height="19.2" fill="#475569" />
+      <rect x="105" y="57.6" width="15" height="19.2" fill="#243042" />
+      <!-- Row 4 -->
+      <rect x="0" y="76.8" width="15" height="19.2" fill="#1b2432" />
+      <rect x="15" y="76.8" width="15" height="19.2" fill="#2b384c" />
+      <rect x="30" y="76.8" width="15" height="19.2" fill="#141a24" />
+      <rect x="45" y="76.8" width="15" height="19.2" fill="#2f3d52" />
+      <rect x="60" y="76.8" width="15" height="19.2" fill="#18202c" />
+      <rect x="75" y="76.8" width="15" height="19.2" fill="#3a4a63" />
+      <rect x="90" y="76.8" width="15" height="19.2" fill="#243042" />
+      <rect x="105" y="76.8" width="15" height="19.2" fill="#475569" />
+    </g>
+    <!-- Matrix dimension annotations -->
+    <text class="sub" x="48" y="-8">Ns</text>
+    <text class="sub" x="-2" y="114">Nr × Ns Matrix</text>
+  </g>
+  <text class="sub" x="502" y="256">Geometry + Semantic</text>
+  <text class="sub" x="502" y="274">联合描述子矩阵</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line class="conn" x1="640" y1="165" x2="668" y2="165" marker-end="url(#arrow)" />
+
+  <!-- Stage 3: Coarse-to-Fine Retrieval & Loop Closure -->
+  <rect class="panel" x="670" y="20" width="270" height="290" rx="2" />
+  <text class="head" x="688" y="46">Coarse-to-Fine Matching</text>
+  <text class="sub" x="688" y="64">分层检索、加权度量与闭环判定</text>
+
+  <!-- Step 3A: Coarse Retrieval -->
+  <rect class="subbox" x="688" y="84" width="234" height="50" rx="2" />
+  <text class="label" x="702" y="106">Coarse-to-Fine 分层检索</text>
+  <text class="sub" x="702" y="124">Ring Key 粗筛 Top-K 历史候选帧</text>
+
+  <!-- Down arrow -->
+  <line class="conn" x1="805" y1="134" x2="805" y2="154" marker-end="url(#arrow)" />
+
+  <!-- Step 3B: Three-Way Weighted Similarity -->
+  <rect class="subbox" x="688" y="156" width="234" height="58" rx="2" />
+  <text class="label" x="702" y="179">三路相似性距离加权和</text>
+  <text class="sub" x="702" y="199">D = w1·Dgeo + w2·Dsem + w3·Ddist</text>
+
+  <!-- Red decision arrow -->
+  <line class="conn-red" x1="805" y1="214" x2="805" y2="242" marker-end="url(#arrow-red)" />
+
+  <!-- Step 3C: Loop Closure Verdict -->
+  <rect class="verdict" x="688" y="244" width="234" height="48" rx="2" />
+  <rect x="688" y="244" width="3" height="48" fill="#d92d20" />
+  <circle cx="708" cy="268" r="3.5" fill="#d92d20" />
+  <text class="label-red" x="720" y="264">Loop Closure 闭环判定</text>
+  <text class="sub" x="720" y="281">高精度重定位与位姿图闭环</text>
+</svg>

@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Home Page Layout · Swiss Architectural Editorial (VARIANCE 5 / MOTION 2)
+   ========================================================================== */
+
+.section-band {
+  padding-block: var(--space-8);
+}
+
+.section-band-surface {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: var(--space-6);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.section-note {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+/* 1. Architectural Hero (Fits Above the Fold on 1440x900) */
+.hero {
+  padding-top: clamp(2rem, 3.8vw, 3.25rem);
+  padding-bottom: clamp(2rem, 3.8vw, 3.25rem);
+  background-color: var(--bg-paper);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.75vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.hero-title-clause {
+  display: inline-block;
+}
+
+.hero-summary {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+  margin-top: 0.35rem;
+}
+
+.hero-direct-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.hero-stage .artifact-caption-bar {
+  padding-top: 0.8rem;
+}
+
+.hero-stage-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-stage-title {
+  margin: 0;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hero-stage-sub {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+/* 2. Project Coordinate Ledger (4-Column Hairline Strip, Zero Shadows) */
+.section-ledger {
+  padding-block: 1.25rem;
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.ledger-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.3rem 1.35rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-calm),
+    background-color var(--duration-fast) var(--ease-calm);
+}
+
+.ledger-item:first-child {
+  padding-left: 0;
+}
+
+.ledger-item:last-child {
+  padding-right: 0;
+}
+
+.ledger-item + .ledger-item {
+  border-left: 1px solid var(--line-hairline);
+  border-radius: 0;
+}
+
+.ledger-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  transition: color var(--duration-fast) var(--ease-calm);
+}
+
+.ledger-sub {
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.ledger-item:hover .ledger-title,
+.ledger-item:focus-visible .ledger-title {
+  color: var(--accent);
+}
+
+/* 3. Architectural Editorial Timeline (No Sticky PPT Split) */
+.era-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.era-index a {
+  font-size: var(--text-meta);
+  color: var(--ink-secondary);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color var(--duration-fast) var(--ease-calm),
+    border-color var(--duration-fast) var(--ease-calm);
+}
+
+.era-index a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.era-block {
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-6);
+}
+
+.era-block + .era-block {
+  margin-top: var(--space-7);
+}
+
+.era-banner {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  align-items: baseline;
+  margin-bottom: var(--space-5);
+}
+
+.era-tenure {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.era-org {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line-hairline);
+}
+
+.entry-row:first-of-type {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.entry-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.1rem;
+}
+
+.entry-period {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.entry-role {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.entry-status {
+  font-size: var(--text-meta);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.entry-content {
+  min-width: 0;
+}
+
+.entry-title {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.entry-body {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  max-width: 65ch;
+}
+
+.entry-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 65ch;
+  color: var(--ink-secondary);
+}
+
+.entry-list li strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.entry-artifact-single {
+  margin-top: 1.35rem;
+  max-width: 520px;
+}
+
+.europe-media-card {
+  margin: 0;
+}
+
+.entry-artifact-pair {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.entry-meta-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.entry-tech {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.entry-credit {
+  margin: 0.85rem 0 0;
+  font-size: var(--text-meta);
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+.roots-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.roots-block + .roots-block {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.roots-subhead {
+  margin: 0 0 0.55rem;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.roots-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.roots-thumb {
+  padding: 0.4rem;
+}
+
+/* Responsive Breakpoints (Hero, Ledger, Experience) */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger-item {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .ledger-item:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ledger-item:nth-child(even) {
+    padding-right: 0;
+    border-left: 1px solid var(--line-hairline);
+  }
+
+  .ledger-item:nth-child(-n + 2) {
+    padding-top: 0.15rem;
+  }
+
+  .ledger-item:nth-child(n + 3) {
+    padding-bottom: 0.15rem;
+    border-top: 1px solid var(--line-hairline);
+  }
+}
+
+@media (max-width: 860px) {
+  .era-banner,
+  .entry-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .roots-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roots-thumb {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .ledger-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger-item,
+  .ledger-item:nth-child(odd),
+  .ledger-item:nth-child(even) {
+    padding: 0.75rem 0;
+    border-left: 0;
+  }
+
+  .ledger-item:first-child {
+    padding-top: 0.1rem;
+  }
+
+  .ledger-item:last-child {
+    padding-bottom: 0.1rem;
+  }
+
+  .ledger-item + .ledger-item {
+    border-top: 1px solid var(--line-hairline);
+  }
+
+  .entry-artifact-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

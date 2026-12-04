@@ -1,0 +1,396 @@
+/* ==========================================================================
+   Lower Home Sections · Research, Publications, Essays, Archive
+   ========================================================================== */
+
+/* 4. Research & Open Source Showcase */
+.specimen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: start;
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.specimen-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.8rem 0.25rem 0.45rem;
+}
+
+.specimen-caption {
+  padding: 0 0.25rem 0.2rem;
+}
+
+.specimen-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.specimen-meta-line {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.specimen-title {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.specimen-title a:hover {
+  color: var(--accent);
+}
+
+.specimen-desc {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+}
+
+.benchmark-list {
+  margin: 0.25rem 0 0.35rem;
+  padding: 0;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.benchmark-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: var(--text-meta);
+}
+
+.benchmark-row dt {
+  color: var(--ink-muted);
+}
+
+.benchmark-row dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.pub-section {
+  padding-top: var(--space-7);
+}
+
+.pub-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: var(--space-5);
+}
+
+.pub-heading {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.pub-entry {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line-hairline);
+}
+
+.pub-venue-rail {
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pub-venue-tag {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.pub-title {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.pub-authors {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-meta);
+  color: var(--ink-secondary);
+}
+
+.pub-authors strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.pub-venue-full {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.pub-summary {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  max-width: 65ch;
+}
+
+.pub-diagram-frame {
+  margin-top: 1.15rem;
+  max-width: 560px;
+}
+
+.pub-diagram-btn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  display: block;
+  background-color: var(--bg-frame);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pub-diagram-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pub-links {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+/* 5. Essays Reading Index */
+.section-head-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+
+.essay-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-hairline);
+  transition: background-color var(--duration-fast) var(--ease-calm);
+}
+
+.essay-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.essay-row-state {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.essay-row-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: color var(--duration-fast) var(--ease-calm);
+}
+
+.essay-row:hover .essay-row-title {
+  color: var(--accent);
+}
+
+.essay-row-summary {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.essay-row-cta {
+  padding-top: 0.1rem;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+/* 6. Personal Archive Sheet */
+.archive-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.portrait-wrap {
+  margin: 0;
+}
+
+.portrait-frame {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+}
+
+.portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.archive-identity {
+  margin: 0.45rem 0 1.75rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.archive-group + .archive-group {
+  margin-top: 2rem;
+}
+
+.archive-group-title {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.archive-list {
+  margin: 0;
+  border-top: 1px solid var(--line-medium);
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: minmax(0, 12.25rem) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: var(--text-meta);
+}
+
+.archive-row dt {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.archive-row dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  color: var(--ink-secondary);
+}
+
+.archive-row-grouped {
+  display: block;
+}
+
+.archive-tenure-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.archive-subroles {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.archive-subrole {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.archive-period {
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.archive-invite {
+  margin: 1.75rem 0 0;
+  font-size: var(--text-meta);
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.archive-contact {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+@media (max-width: 1024px) {
+  .specimen-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .pub-entry,
+  .essay-row,
+  .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .portrait-frame {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .archive-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

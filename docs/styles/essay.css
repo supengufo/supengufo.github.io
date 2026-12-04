@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Essay Template Layout · Swiss Technical Monograph (Right Sticky TOC + KaTeX)
+   ========================================================================== */
+
+.essay-header {
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line-hairline);
+  background-color: var(--bg-paper);
+}
+
+.essay-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.essay-back,
+.essay-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-secondary);
+  transition: color var(--duration-fast) var(--ease-calm);
+}
+
+.essay-back:hover,
+.essay-back-home:hover {
+  color: var(--accent);
+}
+
+.essay-breadcrumb-sep {
+  color: var(--line-strong);
+  user-select: none;
+}
+
+.essay-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+@media (min-width: 961px) {
+  .essay-title-clause {
+    display: block;
+  }
+}
+
+.essay-abstract {
+  margin: 0 0 1.5rem;
+  font-size: var(--text-body);
+  line-height: 1.78;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+.essay-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.essay-meta-state {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.essay-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+}
+
+.essay-tag-link {
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color var(--duration-fast) var(--ease-calm),
+    border-color var(--duration-fast) var(--ease-calm);
+}
+
+.essay-tag-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+.essay-tag-sep {
+  color: var(--line-strong);
+  user-select: none;
+}
+
+/* Reading Body: Left Prose Column (<= 720px) + Right Sticky TOC Rail */
+.essay-main {
+  padding-block: var(--space-7) var(--space-9);
+  background-color: var(--bg-surface);
+}
+
+.essay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 45rem) 232px;
+  justify-content: space-between;
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.essay-prose {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.essay-toc {
+  position: sticky;
+  top: calc(var(--nav-h) + 2.25rem);
+}
+
+.essay-toc-title {
+  margin: 0 0 0.7rem;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.essay-toc-list,
+.essay-toc-sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.essay-toc-list {
+  border-left: 1px solid var(--line-hairline);
+}
+
+.essay-toc-link {
+  display: block;
+  padding: 0.36rem 0 0.36rem 0.9rem;
+  font-size: var(--text-meta);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  transition: color var(--duration-fast) var(--ease-calm),
+    border-color var(--duration-fast) var(--ease-calm);
+}
+
+.essay-toc-sublink {
+  padding: 0.28rem 0 0.28rem 1.55rem;
+}
+
+.essay-toc-link:hover {
+  color: var(--accent);
+}
+
+.essay-toc-link.is-parent-active {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.essay-toc-link.is-active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Prose Sections & Hierarchy (Strict 3-Step Scale) */
+.essay-section {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-hairline);
+  min-width: 0;
+}
+
+.essay-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.essay-section + .essay-section {
+  margin-top: var(--space-6);
+}
+
+.essay-section h2 {
+  margin: 0 0 1.05rem;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.essay-subsection {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-hairline);
+  min-width: 0;
+}
+
+.essay-subsection h3 {
+  margin: 0 0 0.9rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+
+.essay-section p {
+  margin: 0 0 1.05rem;
+  font-size: var(--text-body);
+  line-height: 1.86;
+  color: var(--ink-secondary);
+}
+
+.essay-section p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-prose strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.essay-list,
+.essay-steps {
+  margin: 0.8rem 0 1.15rem;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.essay-list li,
+.essay-steps li {
+  line-height: 1.84;
+  min-width: 0;
+}
+
+.essay-list li::marker,
+.essay-steps li::marker {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numbered Kinematic Case Studies (Section II) */
+.essay-cases {
+  margin: 1.4rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: essay-case;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.essay-case {
+  counter-increment: essay-case;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line-hairline);
+  min-width: 0;
+}
+
+.essay-case-title {
+  color: var(--ink-primary);
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.essay-case-title::before {
+  content: "0" counter(essay-case) " · ";
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* KaTeX Math Rendering · Crisp Paper Frame + Mobile Horizontal Scroll */
+.essay-prose .katex {
+  font-size: 1.04em;
+  color: var(--ink-primary);
+}
+
+.math-block {
+  margin: 1.35rem 0;
+  padding: 1.05rem 1.25rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.math-block .katex-display {
+  margin: 0;
+  padding: 0.15rem 0.25rem;
+  min-width: min-content;
+}
+
+.math-block .katex-display > .katex {
+  font-size: 1.08em;
+}
+
+.essay-end-nav {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-medium);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 1.5rem;
+}
+
+.essay-end-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.essay-end-back {
+  margin-top: 0.45rem;
+}
+
+.essay-contact-label {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 960px) {
+  .essay-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .essay-toc {
+    order: -1;
+    position: static;
+    padding: 0 0 1.35rem;
+    border-bottom: 1px solid var(--line-hairline);
+  }
+}
+
+@media (max-width: 520px) {
+  .math-block {
+    padding: 0.9rem 0.9rem;
+  }
+
+  .math-block .katex-display > .katex {
+    font-size: 0.98em;
+  }
+}
