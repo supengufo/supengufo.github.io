@@ -42,7 +42,7 @@
         title: "仰望 U9 · 赛道无人驾驶",
         sub: "智驾侧项目负责人 · 官方公开演示",
         caption:
-          "仰望汽车官方公开演示完整视频（保留原声）。项目为跨团队协同交付成果，个人担任智驾侧项目负责人，详见本页说明。",
+          "仰望汽车官方公开演示完整视频（保留原声），与主机厂及研发伙伴协同完成高动态赛道无人驾驶。",
         source: "https://www.bilibili.com/video/BV1ykNoeuEsZ/",
       },
       jump: {
@@ -53,9 +53,9 @@
         poster: "assets/u9-jump.jpg",
         duration: "01:41",
         title: "仰望 U9 · 飞跃障碍",
-        sub: "智驾侧项目负责人 · 120 km/h 连续飞跃超 6 米 · 官方公开演示",
+        sub: "智驾侧项目负责人 · 120 km/h 连续飞跃超 6 米",
         caption:
-          "仰望汽车官方公开演示完整视频（保留原声）。项目为跨团队协同交付成果，个人担任智驾侧项目负责人，详见本页说明。",
+          "仰望汽车官方公开演示完整视频（保留原声），120 km/h 连续飞跃超 6 米，与主机厂及研发伙伴协同完成。",
         source: "https://www.bilibili.com/video/BV1yZrTYrE4q/",
       },
     };
@@ -311,8 +311,8 @@
       { id: "era-3", section: "experience", label: "哈工大 · 东北大学" },
       { id: "open-source", section: "research", label: "点云聚类开源" },
       { id: "publications", section: "research", label: "发表论文" },
-      { id: "essays", section: "essays", label: "技术笔记" },
-      { id: "archive", section: "archive", label: "个人档案" },
+      { id: "essays", section: "essays", label: "技术笔记与 Side Lab" },
+      { id: "archive", section: "archive", label: "关于我" },
     ];
 
     const targets = items

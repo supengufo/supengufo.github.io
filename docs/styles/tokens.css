@@ -26,11 +26,13 @@
   --line-strong: rgba(17, 18, 20, 0.24);
   --line-inverse: rgba(248, 250, 252, 0.16);
 
-  /* Single Precision Accent (Deep Cobalt Blue) */
+  /* Single Precision Accent (Deep Signal Blue) */
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
+  --accent-tint: #eff6ff;
   --accent-soft: rgba(29, 78, 216, 0.06);
   --accent-line: rgba(29, 78, 216, 0.28);
+  --accent-grid: rgba(29, 78, 216, 0.045);
 
   /* Typography: 2 Families (Geist Latin/Numerals + CJK Neo-Grotesk) */
   --font-sans: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
