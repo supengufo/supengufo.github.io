@@ -35,48 +35,56 @@
     update();
   }
 
-  // 2. Framed Video Artifact Switcher (Hero U9 & Europe Road Tests)
-  function initFramedVideoSwitcher(cfg) {
-    const trigger = document.getElementById(cfg.triggerId);
-    const img = document.getElementById(cfg.imgId);
-    const playCue = document.getElementById(cfg.cueId);
-    const titleEl = cfg.titleId ? document.getElementById(cfg.titleId) : null;
-    const subEl = cfg.subId ? document.getElementById(cfg.subId) : null;
-    const sourceEl = cfg.sourceId ? document.getElementById(cfg.sourceId) : null;
-    const tabs = Array.from(document.querySelectorAll(`[${cfg.tabAttr}]`));
-    if (!trigger || !img || !tabs.length) return;
+  // ---------------------------------------------------------------------------
+  // 2. Hero Framed Artifact Switcher (U9 Track / Jump)
+  // ---------------------------------------------------------------------------
+  function initHeroArtifactSwitcher() {
+    const frameTrigger = document.getElementById("hero-frame-trigger");
+    const frameImg = document.getElementById("hero-frame-img");
+    const playCue = document.getElementById("hero-play-cue");
+    const titleEl = document.getElementById("hero-stage-title");
+    const subEl = document.getElementById("hero-stage-sub");
+    const tabs = Array.from(document.querySelectorAll("[data-hero-mode]"));
+
+    if (!frameTrigger || !frameImg || !tabs.length) return;
 
     const pack = getLocalePack();
-    const modes = (pack && pack[cfg.packKey]) || {};
-    const playPrefix = cfg.usePlayLabel
-      ? `${(pack && pack.ui && pack.ui.playVideo) || "▶ 播放视频"} `
-      : "▶ ";
+    const modes = (pack && pack.heroModes) || {};
+    const playLabel = (pack && pack.ui && pack.ui.playVideo) || "▶ 播放视频";
 
     function applyMode(key) {
-      const m = modes[key];
-      if (!m) return;
-      img.src = resolveAsset(m.img);
-      img.alt = m.alt;
-      img.classList.toggle("media-crop-letterbox", Boolean(m.crop));
-      trigger.dataset.video = resolveAsset(m.video);
-      trigger.dataset.poster = resolveAsset(m.poster);
-      trigger.dataset.title = m.title;
-      trigger.dataset.caption = m.caption;
-      trigger.dataset.source = m.source;
-      if (m.ariaLabel) trigger.setAttribute("aria-label", m.ariaLabel);
-      if (playCue) playCue.innerHTML = `${playPrefix}<span class="num">${m.duration}</span>`;
-      if (titleEl) titleEl.textContent = m.title;
-      if (subEl && m.sub !== undefined) subEl.textContent = m.sub;
-      if (sourceEl && m.source) sourceEl.href = m.source;
+      const cfg = modes[key];
+      if (!cfg) return;
+
+      const imgSrc = resolveAsset(cfg.img);
+      const videoSrc = resolveAsset(cfg.video);
+      const posterSrc = resolveAsset(cfg.poster);
+
+      frameImg.src = imgSrc;
+      frameImg.alt = cfg.alt;
+      frameImg.classList.toggle("media-crop-letterbox", cfg.crop);
+
+      frameTrigger.dataset.video = videoSrc;
+      frameTrigger.dataset.poster = posterSrc;
+      frameTrigger.dataset.title = cfg.title;
+      frameTrigger.dataset.caption = cfg.caption;
+      frameTrigger.dataset.source = cfg.source;
+
+      if (playCue) {
+        playCue.innerHTML = `${playLabel} <span class="num">${cfg.duration}</span>`;
+      }
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (subEl) subEl.textContent = cfg.sub;
+
       for (const tab of tabs) {
-        const active = tab.getAttribute(cfg.tabAttr) === key;
+        const active = tab.dataset.heroMode === key;
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-selected", String(active));
       }
     }
 
     for (const tab of tabs) {
-      tab.addEventListener("click", () => applyMode(tab.getAttribute(cfg.tabAttr)));
+      tab.addEventListener("click", () => applyMode(tab.dataset.heroMode));
     }
   }
 
@@ -573,8 +581,7 @@
 
   function bootstrap() {
     initHeaderScroll();
-    initFramedVideoSwitcher({ triggerId: "hero-frame-trigger", imgId: "hero-frame-img", cueId: "hero-play-cue", titleId: "hero-stage-title", subId: "hero-stage-sub", tabAttr: "data-hero-mode", packKey: "heroModes", usePlayLabel: true });
-    initFramedVideoSwitcher({ triggerId: "europe-frame-trigger", imgId: "europe-frame-img", cueId: "europe-play-cue", subId: "europe-caption", sourceId: "europe-source-link", tabAttr: "data-europe-mode", packKey: "europeModes" });
+    initHeroArtifactSwitcher();
     initLidarSwitcher();
     initLightbox();
     initCopyEmail();
