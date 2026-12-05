@@ -303,13 +303,13 @@
     const tocLinks = Array.from(toc.querySelectorAll("[data-toc-target]"));
 
     const items = [
-      { id: "project-spatial", section: "experience", label: "妙动科技" },
-      { id: "project-europe", section: "experience", label: "欧洲智驾平台" },
-      { id: "project-u9", section: "experience", label: "仰望 U9" },
-      { id: "project-slam", section: "experience", label: "行泊一体 SLAM" },
-      { id: "project-vio", section: "experience", label: "双目 VIO 量产" },
-      { id: "era-3", section: "experience", label: "哈工大（深圳）" },
-      { id: "era-4", section: "experience", label: "东北大学" },
+      { id: "project-spatial", section: "experience", parent: "era-1", label: "具身空间记忆" },
+      { id: "project-europe", section: "experience", parent: "era-2", label: "欧洲智驾平台" },
+      { id: "project-u9", section: "experience", parent: "era-2", label: "仰望 U9" },
+      { id: "project-slam", section: "experience", parent: "era-2", label: "行泊一体 SLAM" },
+      { id: "project-vio", section: "experience", parent: "era-2", label: "双目 VIO 与标定" },
+      { id: "project-campus", section: "experience", parent: "era-3", label: "哈工大（深圳）" },
+      { id: "project-robocon", section: "experience", parent: "era-3", label: "东北大学 · Robocon" },
       { id: "oss-project", section: "open-source", label: "点云聚类开源" },
       { id: "publications", section: "open-source", label: "发表论文" },
       { id: "essays", section: "essays", label: "笔记与实验" },
@@ -352,9 +352,11 @@
         const isExact = Boolean(current && targetId === current.id);
         const isParent = Boolean(
           current &&
-            link.classList.contains("toc-link-l1") &&
-            targetId === current.section &&
-            current.id !== current.section
+            ((link.classList.contains("toc-link-l1") &&
+              targetId === current.section &&
+              current.id !== current.section) ||
+              (link.classList.contains("toc-link-l2") &&
+                targetId === current.parent))
         );
         link.classList.toggle("is-active", isExact);
         link.classList.toggle("is-parent-active", isParent);
