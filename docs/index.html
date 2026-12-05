@@ -87,7 +87,7 @@
               <span class="ledger-sub num">2026 至今 · 妙动科技 · 核心架构</span>
             </a>
             <a class="ledger-item" href="#project-europe">
-              <span class="ledger-title">欧洲智驾 0-1 开拓</span>
+              <span class="ledger-title">欧洲智驾系统架构与落地</span>
               <span class="ledger-sub num">2025–2026 · 卓驭科技 · 20+ 人负责人</span>
             </a>
             <a class="ledger-item" href="#project-u9">
@@ -95,7 +95,7 @@
               <span class="ledger-sub num">2024–2025 · 卓驭科技 · 智驾侧负责人</span>
             </a>
             <a class="ledger-item" href="#project-vio">
-              <span class="ledger-title">数十万台级双目 SLAM</span>
+              <span class="ledger-title">数十万台级双目 VIO 与标定</span>
               <span class="ledger-sub num">2021–2022 · 卓驭科技 · 核心算法量产</span>
             </a>
           </nav>
@@ -150,7 +150,7 @@
                 <p class="entry-role">项目负责人 · 统筹 20+ 人跨职能团队</p>
               </div>
               <div class="entry-content">
-                <h3 class="entry-title">欧洲智驾平台 0 到 1 架构开拓与实车落地</h3>
+                <h3 class="entry-title">欧洲智驾平台 0 到 1 架构定型与实车落地</h3>
                 <p class="entry-question">智驾系统生来就是法规、道路生态与数据主权的联合求解。跨区落地，意味着在新约束下重定整个架构的边界。</p>
                 <ul class="entry-list">
                   <li><strong>欧洲系统架构定型与法规约束拆解：</strong>围绕欧盟 ISA 强标、UN R79 及 UN R171（DCAS）法规框架，结合德国不限速高速与多车道环岛等交规差异，在平台硬件复用成本与远距/大视场感知冗余间完成综合权衡，主导欧洲版传感器构型与高阶 NOA 系统架构定型。</li>
@@ -181,7 +181,7 @@
                 <p class="entry-role">项目负责人 · 4-5 人跨模块研发团队</p>
               </div>
               <div class="entry-content">
-                <h3 class="entry-title">仰望 U9 高动态无人驾驶功能</h3>
+                <h3 class="entry-title">仰望 U9 高速高动态无人驾驶系统</h3>
                 <p class="entry-question">极限工况下，状态估计难在克制信任的纪律。物理假设一旦崩塌，果断隔离异常观测，远比强行融合重要。</p>
                 <ul class="entry-list">
                   <li><strong>跨模块系统方案与整车交付：</strong>与 4-5 位跨模块研发伙伴及主机厂团队并肩协同，负责专业赛道昼夜及复杂光照无人驾驶与 120 km/h 连续飞跃障碍（单次飞跃超 6 米，连续跨越水坑、钉子阵及彩烟区）智驾侧方案，统筹感知、定位、规划与底盘主动悬架的整车联合集成交付。</li>
@@ -246,7 +246,7 @@
                 <h3 class="entry-title">双目 VIO 核心算法与全链路标定系统</h3>
                 <p class="entry-question">单车演示考验算法巧思，大规模量产却把一切拉回测量学。未被标定与温补驯服的系统误差，终将锁死定位上限。</p>
                 <ul class="entry-list">
-                  <li><strong>双目 VIO 紧耦合架构与退化防御：</strong>主导前装双目 VIO 核心架构设计，实现轮速预积分紧耦合（含打滑检测与尺度异常隔离）与 Local Map 局部建图优化；面向弱纹理、动态遮挡、光照突变及颠簸工况，构建动态特征降权与信息矩阵退化监测机制，保障复杂道路下的定位精度与稳定性。</li>
+                  <li><strong>车规双目 VIO 紧耦合架构与数据迭代：</strong>主导前装滑窗非线性优化架构设计，实现双目、IMU 与轮速预积分紧耦合；引入基于 QR 边缘化（QR Marginalization）的后端求解，改善数值条件数并实现后端从 FP64 到 FP32 的精度无损降载；结合 FEJ 零空间保真、鲁棒核重加权与量产异常 Case 召回验证闭环，持续驱动复杂长尾工况下的精度与稳定性迭代。</li>
                   <li><strong>全链路产线标定与在线自标定体系：</strong>主导 IMU 硬件选型及全链路标定架构，设计单传感器分治与多温区温补的产线标定方案，以及基于可观性（Schur 补）激励门控的在线自标定算法，建立面向大规模制造的产线质量闭环与长尾归因机制，支撑数十万台级前装量产交付。</li>
                 </ul>
                 <div class="entry-artifact-single">
@@ -260,7 +260,7 @@
                   </figure>
                 </div>
                 <div class="entry-meta-row">
-                  <p class="entry-tech">双目 VIO · 轮速预积分紧耦合 · 退化监测 · 多温区标定与 Schur 补自标定</p>
+                  <p class="entry-tech">双目 VIO · 轮速预积分紧耦合 · QR 边缘化 (FP32) · 多温区标定与 Schur 补自标定 · 异常 Case 数据闭环</p>
                   <a class="text-link" href="essays/stereo-vio-mass-production.html">阅读双目 VIO 架构笔记 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
