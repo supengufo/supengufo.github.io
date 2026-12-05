@@ -416,9 +416,29 @@
   max-width: 520px;
 }
 
+.entry-artifact-single.europe-artifact-wrap {
+  max-width: 580px;
+}
+
 .entry-artifact-single figure,
 .europe-media-card {
   margin: 0;
+}
+
+.europe-caption-bar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.europe-tabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.europe-tabs .seg-item {
+  white-space: normal;
+  text-align: left;
 }
 
 .artifact-media-box.artifact-loop-box {
@@ -553,6 +573,14 @@
 
   .entry-artifact-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .europe-tabs {
+    width: 100%;
+  }
+
+  .europe-tabs .seg-item {
+    flex: 1 1 100%;
   }
 
   .artifact-media-box.artifact-loop-box.artifact-loop-contain {
