@@ -198,16 +198,9 @@
   color: var(--ink-muted);
 }
 
-/* 5. Essays Reading Index & Side Lab Preview */
-.section-head-aside {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.25rem;
-}
-
+/* 5. Notes & Side Lab · 1+1 Symmetrical Editorial Cards */
 .engineering-credo {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-6);
   padding: 0.85rem 1.15rem;
   background-color: var(--accent-tint);
   border-left: 2px solid var(--accent);
@@ -222,63 +215,19 @@
   max-width: 82ch;
 }
 
-.essay-row {
+.feature-pair {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) auto;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  align-items: start;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line-hairline);
-  transition: background-color var(--duration-fast) var(--ease-calm);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.essay-row-meta {
+.feature-card {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  font-size: var(--text-meta);
-  color: var(--ink-muted);
-}
-
-.essay-row-state {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.essay-row-title {
-  margin: 0 0 0.5rem;
-  font-size: var(--text-body);
-  font-weight: 600;
-  color: var(--ink-primary);
-  transition: color var(--duration-fast) var(--ease-calm);
-}
-
-.essay-row:hover .essay-row-title {
-  color: var(--accent);
-}
-
-.essay-row-summary {
-  margin: 0;
-  font-size: var(--text-meta);
-  line-height: 1.68;
-  color: var(--ink-secondary);
-  max-width: 60ch;
-}
-
-.essay-row-cta {
-  padding-top: 0.1rem;
-  white-space: nowrap;
-  justify-self: start;
-}
-
-.sidelab-card {
-  margin-top: var(--space-6);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  align-items: center;
-  padding: 1.35rem 1.5rem;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.4rem 1.45rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--line-hairline);
   border-radius: var(--radius-md);
@@ -286,67 +235,86 @@
   transition: border-color var(--duration-fast) var(--ease-calm);
 }
 
-.sidelab-card:hover {
+.feature-card:hover {
   border-color: var(--accent-line);
 }
 
-.sidelab-card-kicker {
+.feature-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.feature-card-kicker {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-bottom: 0.45rem;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
   font-size: var(--text-meta);
 }
 
-.sidelab-card-tag {
+.feature-card-tag {
   font-weight: 600;
   color: var(--accent);
 }
 
-.sidelab-card-status {
+.feature-card-status {
   color: var(--ink-muted);
 }
 
-.sidelab-card-title {
-  margin: 0 0 0.45rem;
+.feature-card-title {
+  margin: 0;
   font-size: var(--text-body);
   font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   color: var(--ink-primary);
   transition: color var(--duration-fast) var(--ease-calm);
 }
 
-.sidelab-card:hover .sidelab-card-title {
+.feature-card:hover .feature-card-title {
   color: var(--accent);
 }
 
-.sidelab-card-summary {
-  margin: 0 0 0.85rem;
+.feature-card-summary {
+  margin: 0;
   font-size: var(--text-meta);
   line-height: 1.68;
   color: var(--ink-secondary);
-  max-width: 58ch;
 }
 
-.sidelab-card-specs {
-  margin: 0 0 0.95rem;
+.feature-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.feature-card-specs {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-hairline);
   font-size: var(--text-meta);
   font-weight: 500;
   color: var(--ink-primary);
 }
 
-.sidelab-card-thumb {
+.feature-card-diagram {
   background-color: var(--bg-paper);
   border: 1px solid var(--line-hairline);
   border-radius: var(--radius-sm);
-  padding: 0.4rem;
+  padding: 0.35rem;
   overflow: hidden;
 }
 
-.sidelab-card-thumb img {
+.feature-card-diagram img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.feature-card-cta {
+  align-self: flex-start;
 }
 
 /* 6. About Me & Now Sheet */
@@ -463,15 +431,10 @@
 
 @media (max-width: 860px) {
   .pub-entry,
-  .essay-row,
-  .sidelab-card,
+  .feature-pair,
   .archive-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-  }
-
-  .sidelab-card-thumb {
-    max-width: 360px;
   }
 
   .portrait-frame {

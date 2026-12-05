@@ -168,9 +168,9 @@
 /* Desktop Right Sticky Rail (>= 1280px) */
 @media (min-width: 1280px) {
   #experience .container,
-  #research .container,
+  #open-source .container,
   #essays .container,
-  #archive .container {
+  #about .container {
     padding-right: calc(var(--gutter) + 208px);
   }
 
@@ -178,7 +178,7 @@
     display: none;
   }
 
-  #research .specimen-grid {
+  #open-source .specimen-grid {
     grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
   }
 

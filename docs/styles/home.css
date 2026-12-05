@@ -210,7 +210,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.3rem 1.35rem;
+  padding: 0.3rem 1.05rem;
   border-radius: var(--radius-sm);
   transition: color var(--duration-fast) var(--ease-calm),
     background-color var(--duration-fast) var(--ease-calm);
@@ -242,6 +242,7 @@
   font-size: var(--text-meta);
   line-height: 1.5;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .ledger-item:hover .ledger-title,
@@ -415,6 +416,10 @@
   gap: 1.1rem;
 }
 
+.entry-artifact-pair figure {
+  margin: 0;
+}
+
 .entry-meta-row {
   margin-top: 1rem;
   display: flex;
@@ -430,77 +435,13 @@
   color: var(--ink-muted);
 }
 
-.roots-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.roots-block + .roots-block {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line-hairline);
-}
-
-.roots-subhead {
-  margin: 0 0 0.55rem;
-  font-size: var(--text-meta);
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.roots-actions {
-  margin-top: 0.85rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1.25rem;
-}
-
-.roots-thumb {
-  padding: 0.4rem;
-}
-
-.roots-block-media {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.15rem;
-}
-
-.roots-media-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: 1rem;
-  max-width: 760px;
-  align-items: stretch;
-}
-
-.roots-media-card {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.roots-trophy-box {
-  aspect-ratio: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-  background: linear-gradient(180deg, #191713 0%, #25211b 78%, #312c24 100%);
-}
-
-.roots-trophy-btn {
-  position: absolute;
-  inset: 0;
-  padding: 0.3rem;
-  background: transparent;
-}
-
-.roots-trophy-btn img {
-  object-fit: contain;
-  object-position: center;
-}
-
 /* Responsive Breakpoints (Hero, Ledger, Experience) */
+@media (max-width: 1120px) {
+  .ledger-sub {
+    white-space: normal;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -540,14 +481,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
   }
-
-  .roots-block {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .roots-thumb {
-    max-width: 320px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -579,12 +512,7 @@
     border-top: 1px solid var(--line-hairline);
   }
 
-  .entry-artifact-pair,
-  .roots-media-pair {
+  .entry-artifact-pair {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .roots-trophy-box {
-    aspect-ratio: 6 / 5;
   }
 }

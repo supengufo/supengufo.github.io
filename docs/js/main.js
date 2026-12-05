@@ -309,10 +309,10 @@
       { id: "project-slam", section: "experience", label: "行泊一体 SLAM" },
       { id: "project-vio", section: "experience", label: "双目 VIO 量产" },
       { id: "era-3", section: "experience", label: "哈工大 · 东北大学" },
-      { id: "open-source", section: "research", label: "点云聚类开源" },
-      { id: "publications", section: "research", label: "发表论文" },
-      { id: "essays", section: "essays", label: "技术笔记与 Side Lab" },
-      { id: "archive", section: "archive", label: "关于我" },
+      { id: "oss-project", section: "open-source", label: "点云聚类开源" },
+      { id: "publications", section: "open-source", label: "发表论文" },
+      { id: "essays", section: "essays", label: "笔记与实验" },
+      { id: "about", section: "about", label: "关于我" },
     ];
 
     const targets = items
@@ -385,7 +385,7 @@
       const nearBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 24;
-      if (nearBottom) return "archive";
+      if (nearBottom) return "about";
 
       let lastVisible = null;
       for (const item of targets) {
