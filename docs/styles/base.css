@@ -30,6 +30,10 @@ iframe {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 button,
 input,
 select,
@@ -417,11 +421,19 @@ a {
 
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem 1.25rem;
   font-size: var(--text-meta);
   color: var(--ink-muted);
+}
+
+.footer-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 
 .footer-inner a {
@@ -503,6 +515,11 @@ a {
   display: grid;
   place-items: center;
   min-height: 0;
+}
+
+.dialog-stage-light {
+  background-color: var(--bg-paper);
+  padding: 0.75rem;
 }
 
 .dialog-stage video,
