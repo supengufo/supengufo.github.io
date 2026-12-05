@@ -155,6 +155,23 @@ a {
   color: var(--accent);
 }
 
+.site-nav a.lang-switch {
+  margin-left: 0.1rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-secondary);
+  transition: border-color var(--duration-fast) var(--ease-calm), color var(--duration-fast) var(--ease-calm), background-color var(--duration-fast) var(--ease-calm);
+}
+.site-nav a.lang-switch:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
 /* Shared Precision Controls */
 .btn-primary {
   appearance: none;

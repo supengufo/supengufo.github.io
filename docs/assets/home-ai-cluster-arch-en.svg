@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" width="1120" height="468" role="img" aria-labelledby="cluster-svg-title cluster-svg-desc">
+  <title id="cluster-svg-title">Home AI Compute Cluster &amp; Multi-Device Engineering Automation Topology</title>
+  <desc id="cluster-svg-desc">Role-only sanitized system topology: Workstation connects via Private Relay to a 24/7 low-power Control Node running GPU(1) and CPU(2) dual queues, a 30-second dead-man's switch for network reloads, and declarative IaC gated by 300+ tests; a dedicated GPU Worker uses a 60 GB local LRU hot cache to pull hashed datasets from Append-Only NAS Cold Storage and archive artifacts.</desc>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.8 L 8.5 5 L 1.5 8.2" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-blue-start" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 8.5 1.8 L 1.5 5 L 8.5 8.2" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.8 L 8.5 5 L 1.5 8.2" fill="none" stroke="#111214" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.8 L 8.5 5 L 1.5 8.2" fill="none" stroke="#667085" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      .canvas { fill: #fafafa; stroke: #e2e6ec; stroke-width: 1; }
+      .card { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1; }
+      .card-control { fill: #ffffff; stroke: #98a2b3; stroke-width: 1.1; }
+      .card-relay { fill: #f7f9fd; stroke: #bfd0f5; stroke-width: 1; }
+      .subcard { fill: #fafafa; stroke: #e2e6ec; stroke-width: 1; }
+      .pill-accent { fill: #eff4ff; stroke: #bfd0f5; stroke-width: 1; }
+      .pill-plain { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1; }
+      .step-box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1; }
+      .step-box-accent { fill: #eff4ff; stroke: #1d4ed8; stroke-width: 1; }
+      .hair { fill: none; stroke: #e4e7ec; stroke-width: 1; }
+      .line-blue { fill: none; stroke: #1d4ed8; stroke-width: 1.35; }
+      .line-ink { fill: none; stroke: #111214; stroke-width: 1.35; }
+      .line-muted { fill: none; stroke: #667085; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .kicker { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; fill: #555e6b; letter-spacing: 0.06em; }
+      .zone { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; fill: #555e6b; letter-spacing: 0.07em; }
+      .node-title { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: #111214; letter-spacing: -0.015em; }
+      .node-title-accent { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: #1d4ed8; letter-spacing: -0.015em; }
+      .sub-title { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.8px; font-weight: 600; fill: #111214; }
+      .sub-title-accent { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .body { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; font-weight: 400; fill: #4b5563; }
+      .muted { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 400; fill: #555e6b; }
+      .badge { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 500; fill: #1d4ed8; }
+      .step-text { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 9.8px; font-weight: 500; fill: #111214; }
+      .step-text-accent { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 9.8px; font-weight: 600; fill: #1d4ed8; }
+      .edge-label { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 500; fill: #4b5563; }
+      .edge-label-blue { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 500; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect class="canvas" x="0.5" y="0.5" width="1119" height="467" rx="4" />
+
+  <text class="kicker" x="28" y="33">SYSTEM TOPOLOGY · HOME AI COMPUTE CLUSTER &amp; MULTI-DEVICE AUTOMATION</text>
+  <text class="kicker" x="1092" y="33" text-anchor="end">ARCHITECTURE SPEC · REV 1</text>
+  <line class="hair" x1="28" y1="48" x2="1092" y2="48" />
+
+  <!-- Zone 1 -->
+  <text class="zone" x="28" y="78">01 / ACCESS &amp; RELAY</text>
+
+  <rect class="card" x="28" y="92" width="264" height="122" rx="4" />
+  <rect x="28" y="92" width="264" height="3" rx="1" fill="#1d4ed8" />
+  <text class="node-title" x="46" y="121">Workstation</text>
+  <text class="muted" x="274" y="121" text-anchor="end">Dev Host</text>
+  <text class="body" x="46" y="140">Daily dev, job dispatch &amp; dashboard</text>
+  <line class="hair" x1="46" y1="154" x2="274" y2="154" />
+  <text class="body" x="46" y="175">· Train / eval jobs &amp; artifact lookup</text>
+  <text class="body" x="46" y="196">· Declarative IaC &amp; local test checks</text>
+
+  <line class="line-blue" x1="160" y1="216" x2="160" y2="256" marker-start="url(#arr-blue-start)" marker-end="url(#arr-blue)" />
+  <text class="edge-label-blue" x="172" y="240">Encrypted Tunnel</text>
+
+  <rect class="card-relay" x="28" y="260" width="264" height="132" rx="4" />
+  <text class="node-title-accent" x="46" y="288">Private Relay</text>
+  <text class="badge" x="274" y="288" text-anchor="end">Encrypted</text>
+  <text class="body" x="46" y="308">Cross-region link · zero open ports</text>
+  <line class="hair" x1="46" y1="322" x2="274" y2="322" />
+  <text class="body" x="46" y="343">· Encrypted control plane &amp; relay</text>
+  <text class="body" x="46" y="363">· End-to-end dual-probe target</text>
+  <text class="body" x="46" y="382">· Stall isolation &amp; fast failover</text>
+
+  <!-- Connectors Zone 1 <-> Zone 2 -->
+  <line class="line-blue" x1="292" y1="154" x2="352" y2="154" marker-end="url(#arr-blue)" />
+  <text class="edge-label-blue" x="322" y="144" text-anchor="middle">Jobs / IaC</text>
+
+  <line class="line-blue" x1="296" y1="326" x2="352" y2="326" marker-start="url(#arr-blue-start)" marker-end="url(#arr-blue)" />
+  <text class="edge-label-blue" x="324" y="315" text-anchor="middle">Relay</text>
+  <text class="muted" x="324" y="344" text-anchor="middle">2× Probe</text>
+
+  <!-- Zone 2 -->
+  <text class="zone" x="356" y="78">02 / CONTROL PLANE &amp; GOVERNANCE</text>
+
+  <rect class="card-control" x="356" y="92" width="368" height="300" rx="4" />
+  <rect x="356" y="92" width="368" height="3" rx="1" fill="#111214" />
+  <text class="node-title" x="374" y="121">Control Node</text>
+  <text class="muted" x="706" y="121" text-anchor="end">24/7 Low-Power Host</text>
+
+  <rect class="subcard" x="374" y="136" width="332" height="84" rx="3" />
+  <text class="sub-title" x="388" y="157">Heterogeneous Dual-Queue Scheduler &amp; UI</text>
+
+  <rect class="pill-accent" x="388" y="168" width="148" height="40" rx="3" />
+  <text class="sub-title-accent" x="400" y="185">GPU(1) Serial</text>
+  <text class="muted" x="400" y="201">VRAM-isolated runs</text>
+
+  <rect class="pill-plain" x="544" y="168" width="148" height="40" rx="3" />
+  <text class="sub-title" x="556" y="185">CPU(2) Parallel</text>
+  <text class="muted" x="556" y="201">Batch prep &amp; archive</text>
+
+  <rect class="subcard" x="374" y="232" width="332" height="80" rx="3" />
+  <text class="sub-title" x="388" y="253">Zero-Downtime · 30s Switch</text>
+  <text class="badge" x="692" y="253" text-anchor="end">Golden Rollback</text>
+
+  <rect class="step-box" x="388" y="266" width="64" height="32" rx="3" />
+  <text class="step-text" x="420" y="286" text-anchor="middle">Validate</text>
+  <line class="line-ink" x1="452" y1="282" x2="464" y2="282" marker-end="url(#arr-ink)" />
+
+  <rect class="step-box" x="466" y="266" width="64" height="32" rx="3" />
+  <text class="step-text" x="498" y="286" text-anchor="middle">Reload</text>
+  <line class="line-ink" x1="530" y1="282" x2="542" y2="282" marker-end="url(#arr-ink)" />
+
+  <rect class="step-box" x="544" y="266" width="68" height="32" rx="3" />
+  <text class="step-text" x="578" y="286" text-anchor="middle">2× Probes</text>
+  <line class="line-blue" x1="612" y1="282" x2="624" y2="282" marker-end="url(#arr-blue)" />
+
+  <rect class="step-box-accent" x="626" y="266" width="66" height="32" rx="3" />
+  <text class="step-text-accent" x="659" y="286" text-anchor="middle">Rollback</text>
+
+  <rect class="subcard" x="374" y="324" width="332" height="54" rx="3" />
+  <text class="sub-title" x="388" y="345">Declarative IaC &amp; Automated Health Loop</text>
+  <text class="muted" x="388" y="365">300+ unit tests · Code review · Multi-device alerts</text>
+
+  <!-- Connectors Zone 2 <-> Zone 3 -->
+  <line class="line-blue" x1="724" y1="164" x2="792" y2="164" marker-end="url(#arr-blue)" />
+  <text class="edge-label-blue" x="758" y="154" text-anchor="middle">Dispatch</text>
+
+  <line class="line-muted" x1="796" y1="194" x2="728" y2="194" marker-end="url(#arr-muted)" />
+  <text class="muted" x="760" y="211" text-anchor="middle" font-size="9.5">Telemetry</text>
+
+  <line class="line-muted" x1="724" y1="348" x2="792" y2="348" marker-end="url(#arr-muted)" />
+  <text class="muted" x="758" y="338" text-anchor="middle" font-size="9.5">Audit</text>
+
+  <!-- Zone 3 -->
+  <text class="zone" x="796" y="78">03 / COMPUTE &amp; TIERED STORAGE</text>
+
+  <rect class="card" x="796" y="92" width="296" height="148" rx="4" />
+  <rect x="796" y="92" width="296" height="3" rx="1" fill="#1d4ed8" />
+  <text class="node-title" x="814" y="121">GPU Worker</text>
+  <text class="muted" x="1074" y="121" text-anchor="end">Dedicated GPU</text>
+  <text class="body" x="814" y="140">Stereo depth · SLAM eval · Robot training</text>
+
+  <rect class="pill-accent" x="814" y="154" width="260" height="72" rx="3" />
+  <text class="sub-title-accent" x="828" y="176">60 GB Local LRU Hot Cache</text>
+  <text class="body" x="828" y="196">On-demand hash fetch &amp; job reuse</text>
+  <text class="muted" x="828" y="214">Eliminates WAN I/O jitter on fixed SSD</text>
+
+  <line class="line-ink" x1="844" y1="286" x2="844" y2="244" marker-end="url(#arr-ink)" />
+  <text class="edge-label" x="854" y="269">Hash Fetch</text>
+
+  <line class="line-ink" x1="974" y1="240" x2="974" y2="282" marker-end="url(#arr-ink)" />
+  <text class="edge-label" x="984" y="269">Append-Only</text>
+
+  <rect class="card" x="796" y="286" width="296" height="106" rx="4" />
+  <rect x="796" y="286" width="296" height="3" rx="1" fill="#475467" />
+  <text class="node-title" x="814" y="314">NAS Cold Storage</text>
+  <text class="muted" x="1074" y="314" text-anchor="end">Source of Truth</text>
+  <text class="body" x="814" y="334">Append-Only cold archive &amp; dataset store</text>
+  <line class="hair" x1="814" y1="348" x2="1074" y2="348" />
+  <text class="muted" x="814" y="370">· Raw data &amp; artifacts · No script delete</text>
+
+  <!-- Bottom Legend -->
+  <line class="hair" x1="28" y1="418" x2="1092" y2="418" />
+
+  <line class="line-blue" x1="28" y1="442" x2="54" y2="442" />
+  <text class="muted" x="62" y="446">Control scheduling &amp; encrypted relay</text>
+
+  <line class="line-ink" x1="288" y1="442" x2="314" y2="442" />
+  <text class="muted" x="322" y="446">Tiered hot/cold data &amp; artifact flow</text>
+
+  <line class="line-muted" x1="538" y1="442" x2="564" y2="442" />
+  <text class="muted" x="572" y="446">Telemetry &amp; health-check probes</text>
+
+  <text class="kicker" x="1092" y="446" text-anchor="end">ROLE-ONLY TOPOLOGY · ARCHITECTURAL OVERVIEW</text>
+</svg>

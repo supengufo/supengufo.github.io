@@ -2,6 +2,23 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const langKey = (document.documentElement.lang || "zh")
+    .toLowerCase()
+    .startsWith("en")
+    ? "en"
+    : "zh";
+  const assetBase = document.documentElement.dataset.assetBase || "";
+
+  function getLocalePack() {
+    const store = window.SITE_I18N || {};
+    return store[langKey] || store.zh || null;
+  }
+
+  function resolveAsset(path) {
+    if (!path) return "";
+    if (/^(https?:|\/|\.\.\/)/.test(path)) return path;
+    return `${assetBase}${path}`;
+  }
 
   // ---------------------------------------------------------------------------
   // 1. Subtle Header Surface Separation on Scroll
@@ -31,51 +48,30 @@
 
     if (!frameTrigger || !frameImg || !tabs.length) return;
 
-    const modes = {
-      track: {
-        img: "assets/u9-track.jpg",
-        alt: "仰望 U9 赛道无人驾驶官方演示画面",
-        crop: false,
-        video: "assets/u9-track.mp4",
-        poster: "assets/u9-track.jpg",
-        duration: "02:00",
-        title: "仰望 U9 · 赛道无人驾驶",
-        sub: "智驾侧项目负责人 · 官方公开演示",
-        caption:
-          "仰望汽车官方公开演示完整视频（保留原声），与主机厂及研发伙伴协同完成高动态赛道无人驾驶。",
-        source: "https://www.bilibili.com/video/BV1ykNoeuEsZ/",
-      },
-      jump: {
-        img: "assets/u9-jump.jpg",
-        alt: "仰望 U9 飞跃道路障碍的官方演示画面",
-        crop: true,
-        video: "assets/u9-jump.mp4",
-        poster: "assets/u9-jump.jpg",
-        duration: "01:41",
-        title: "仰望 U9 · 飞跃障碍",
-        sub: "智驾侧项目负责人 · 120 km/h 连续飞跃超 6 米",
-        caption:
-          "仰望汽车官方公开演示完整视频（保留原声），120 km/h 连续飞跃超 6 米，与主机厂及研发伙伴协同完成。",
-        source: "https://www.bilibili.com/video/BV1yZrTYrE4q/",
-      },
-    };
+    const pack = getLocalePack();
+    const modes = (pack && pack.heroModes) || {};
+    const playLabel = (pack && pack.ui && pack.ui.playVideo) || "▶ 播放视频";
 
     function applyMode(key) {
       const cfg = modes[key];
       if (!cfg) return;
 
-      frameImg.src = cfg.img;
+      const imgSrc = resolveAsset(cfg.img);
+      const videoSrc = resolveAsset(cfg.video);
+      const posterSrc = resolveAsset(cfg.poster);
+
+      frameImg.src = imgSrc;
       frameImg.alt = cfg.alt;
       frameImg.classList.toggle("media-crop-letterbox", cfg.crop);
 
-      frameTrigger.dataset.video = cfg.video;
-      frameTrigger.dataset.poster = cfg.poster;
+      frameTrigger.dataset.video = videoSrc;
+      frameTrigger.dataset.poster = posterSrc;
       frameTrigger.dataset.title = cfg.title;
       frameTrigger.dataset.caption = cfg.caption;
       frameTrigger.dataset.source = cfg.source;
 
       if (playCue) {
-        playCue.innerHTML = `▶ 播放视频 <span class="num">${cfg.duration}</span>`;
+        playCue.innerHTML = `${playLabel} <span class="num">${cfg.duration}</span>`;
       }
       if (titleEl) titleEl.textContent = cfg.title;
       if (subEl) subEl.textContent = cfg.sub;
@@ -102,24 +98,8 @@
     const tabs = Array.from(document.querySelectorAll("[data-lidar-mode]"));
     if (!video || !expandBtn || !tabs.length) return;
 
-    const modes = {
-      clustering: {
-        src: "assets/clustering-demo.mp4",
-        poster: "assets/clustering-poster.jpg",
-        title: "depth_clustering_ros · KITTI HDL-64E 点云聚类",
-        caption:
-          "KITTI Velodyne HDL-64E 实测：纯 C++17 轻量化核心库 3D 实例聚类、边界框与 BEV 视角输出。",
-        meta: "KITTI HDL-64E 实测 · 3D 实例聚类与 BEV 视角",
-      },
-      ground: {
-        src: "assets/ground-demo.mp4",
-        poster: "assets/ground-poster.jpg",
-        title: "depth_clustering_ros · KITTI HDL-64E 地面剔除",
-        caption:
-          "KITTI HDL-64E 实测：俯仰角估计与 5 点 Savitzky-Golay 滤波 BFS 地面剔除对比。",
-        meta: "KITTI HDL-64E 实测 · 俯仰角估计与 5 点 SG 滤波地面剔除",
-      },
-    };
+    const pack = getLocalePack();
+    const modes = (pack && pack.lidarModes) || {};
 
     if (reducedMotion.matches) {
       video.pause();
@@ -130,16 +110,19 @@
         const cfg = modes[tab.dataset.lidarMode];
         if (!cfg) return;
 
+        const src = resolveAsset(cfg.src);
+        const poster = resolveAsset(cfg.poster);
+
         video.pause();
-        video.poster = cfg.poster;
-        video.src = cfg.src;
+        video.poster = poster;
+        video.src = src;
         video.load();
         if (!reducedMotion.matches) {
           video.play().catch(() => {});
         }
 
-        expandBtn.dataset.video = cfg.src;
-        expandBtn.dataset.poster = cfg.poster;
+        expandBtn.dataset.video = src;
+        expandBtn.dataset.poster = poster;
         expandBtn.dataset.title = cfg.title;
         expandBtn.dataset.caption = cfg.caption;
         if (captionEl) captionEl.textContent = cfg.meta;
@@ -179,11 +162,14 @@
       imageEl.hidden = true;
     }
 
+    const pack = getLocalePack();
+    const ui = (pack && pack.ui) || {};
+
     function openFromTrigger(trigger) {
       resetMedia();
       const { video, poster, image, title, caption, source } = trigger.dataset;
 
-      titleEl.textContent = title || "媒体预览";
+      titleEl.textContent = title || ui.previewTitle || "媒体预览";
       captionEl.textContent = caption || "";
 
       if (source) {
@@ -264,6 +250,9 @@
       slot.hidden = false;
     }
 
+    const pack = getLocalePack();
+    const ui = (pack && pack.ui) || {};
+
     for (const btn of buttons) {
       const originalLabel = btn.textContent.trim();
       btn.addEventListener("click", async () => {
@@ -273,9 +262,15 @@
         const copied = await copyText(email);
         revealEmail(btn.nextElementSibling, email);
         if (timers.has(btn)) clearTimeout(timers.get(btn));
-        btn.textContent = copied ? btn.dataset.copiedLabel || "已复制邮箱" : "已显示邮箱";
+        btn.textContent = copied
+          ? btn.dataset.copiedLabel || ui.copiedEmail || "已复制邮箱"
+          : ui.revealedEmail || "已显示邮箱";
         btn.classList.add("is-copied");
-        if (statusEl) statusEl.textContent = copied ? `已复制邮箱 ${email}` : `联系邮箱 ${email}`;
+        if (statusEl) {
+          statusEl.textContent = copied
+            ? (ui.copiedStatus ? ui.copiedStatus(email) : `已复制邮箱 ${email}`)
+            : (ui.contactStatus ? ui.contactStatus(email) : `联系邮箱 ${email}`);
+        }
         timers.set(btn, setTimeout(() => {
           btn.textContent = originalLabel;
           btn.classList.remove("is-copied");
@@ -302,22 +297,32 @@
     const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
     const tocLinks = Array.from(toc.querySelectorAll("[data-toc-target]"));
 
+    const pack = getLocalePack();
+    const ui = (pack && pack.ui) || {};
+    const labelMap = new Map(
+      tocLinks.map((link) => [link.dataset.tocTarget, link.textContent.trim()])
+    );
+
     const items = [
-      { id: "project-spatial", section: "experience", parent: "era-1", label: "具身空间记忆" },
-      { id: "project-europe", section: "experience", parent: "era-2", label: "欧洲智驾平台" },
-      { id: "project-u9", section: "experience", parent: "era-2", label: "仰望 U9" },
-      { id: "project-slam", section: "experience", parent: "era-2", label: "行泊一体 SLAM" },
-      { id: "project-vio", section: "experience", parent: "era-2", label: "双目 VIO 与标定" },
-      { id: "project-campus", section: "experience", parent: "era-3", label: "哈工大（深圳）" },
-      { id: "project-robocon", section: "experience", parent: "era-3", label: "东北大学 · Robocon" },
-      { id: "oss-project", section: "open-source", label: "点云聚类开源" },
-      { id: "publications", section: "open-source", label: "发表论文" },
-      { id: "essays", section: "essays", label: "笔记与实验" },
-      { id: "about", section: "about", label: "关于我" },
+      { id: "project-spatial", section: "experience", parent: "era-1" },
+      { id: "project-europe", section: "experience", parent: "era-2" },
+      { id: "project-u9", section: "experience", parent: "era-2" },
+      { id: "project-slam", section: "experience", parent: "era-2" },
+      { id: "project-vio", section: "experience", parent: "era-2" },
+      { id: "project-campus", section: "experience", parent: "era-3" },
+      { id: "project-robocon", section: "experience", parent: "era-3" },
+      { id: "oss-project", section: "open-source" },
+      { id: "publications", section: "open-source" },
+      { id: "essays", section: "essays" },
+      { id: "about", section: "about" },
     ];
 
     const targets = items
-      .map((item) => ({ ...item, el: document.getElementById(item.id) }))
+      .map((item) => ({
+        ...item,
+        label: labelMap.get(item.id) || item.id,
+        el: document.getElementById(item.id),
+      }))
       .filter((item) => item.el);
 
     if (!targets.length) return;
@@ -458,7 +463,9 @@
         const nextCollapsed = toc.dataset.collapsed !== "true";
         toc.dataset.collapsed = String(nextCollapsed);
         toggleBtn.setAttribute("aria-expanded", String(!nextCollapsed));
-        toggleBtn.textContent = nextCollapsed ? "目录 +" : "收起";
+        toggleBtn.textContent = nextCollapsed
+          ? ui.tocExpand || "目录 +"
+          : ui.tocCollapse || "收起";
       });
     }
 

@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>try{var l=localStorage.getItem("site_lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(l==="en"||(!l&&!/^zh/i.test(b)))location.replace("en/"+location.hash);}catch(e){}</script>
     <meta name="description" content="Alex 的工程作品集。具身空间感知与跨时序记忆、双目 VIO 与行泊一体 SLAM 量产、仰望 U9 高动态无人驾驶（智驾侧）及欧洲智驾 PoC 项目。" />
     <meta name="theme-color" content="#fafafa" />
     <title>Alex · 空间感知与机器人系统</title>
@@ -13,11 +14,11 @@
     <link rel="stylesheet" href="styles/home.css" />
     <link rel="stylesheet" href="styles/sections.css" />
     <link rel="stylesheet" href="styles/toc.css" />
+    <script src="js/lang.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳转到主要内容</a>
-
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" lang="en">Alex</a>
@@ -26,6 +27,7 @@
           <a href="#open-source" data-nav-section="open-source">开源与论文</a>
           <a href="#essays" data-nav-section="essays">笔记与实验</a>
           <a href="#about" data-nav-section="about">关于</a>
+          <a class="lang-switch" href="en/" data-lang-switch="en" lang="en" aria-label="Switch to English">EN</a>
         </nav>
       </div>
     </header>

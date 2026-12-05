@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-asset-base="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Independent engineering outside big-tech infrastructure scaffolding: home AI compute cluster, hardware builds, and end-to-end closed-loop systems." />
+    <meta name="theme-color" content="#fafafa" />
+    <title>Beyond Work · Side Lab · Alex</title>
+    <link rel="icon" href="../../assets/avatar-alex.jpg" type="image/jpeg" />
+    <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <link rel="stylesheet" href="../../styles/base.css" />
+    <link rel="stylesheet" href="../../styles/lab.css" />
+    <script src="../../js/lang.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+  </head>
+  <body id="top" class="page-lab">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">Alex</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../#experience">Work</a>
+          <a href="../#open-source">Open Source</a>
+          <a class="is-current" href="../#essays">Notes &amp; Lab</a>
+          <a href="../#about">About</a>
+          <a class="lang-switch" href="../../lab/" data-lang-switch="zh" lang="zh-CN" aria-label="切换为中文">中</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="lab-hero" aria-labelledby="lab-title">
+        <div class="container">
+          <h1 id="lab-title" class="lab-title">Beyond Work · Side Lab</h1>
+          <p class="lab-lead">Independent engineering outside big-tech infrastructure scaffolding: home compute rigs, hardware builds, and end-to-end closed-loop systems.</p>
+        </div>
+      </header>
+
+      <section class="lab-ledger-band" aria-label="Home AI compute cluster core metrics">
+        <div class="container">
+          <dl class="lab-ledger-grid">
+            <div class="lab-ledger-item">
+              <dt>Tiered Storage</dt>
+              <dd class="num">Append-Only NAS + 60 GB Local LRU Hot Cache</dd>
+            </div>
+            <div class="lab-ledger-item">
+              <dt>Dual Queues</dt>
+              <dd class="num">GPU(1) Serial Train/Eval / CPU(2) Parallel Batch</dd>
+            </div>
+            <div class="lab-ledger-item">
+              <dt>Zero-Downtime</dt>
+              <dd class="num">30s Dead-Man's Switch + Dual Data-Plane Probes</dd>
+            </div>
+            <div class="lab-ledger-item">
+              <dt>IaC Governance</dt>
+              <dd class="num">Declarative IaC Deployment + 300+ Automated Tests</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lab-module-section" id="home-ai-cluster" aria-labelledby="cluster-title">
+        <div class="container">
+          <div class="lab-module-head">
+            <div class="lab-module-rail">
+              <span class="lab-module-index num">01 · Compute Infra</span>
+              <span class="lab-module-status">Home Cluster · Always On</span>
+            </div>
+            <div class="lab-module-intro">
+              <h2 id="cluster-title" class="lab-module-title">Home AI Compute Cluster &amp; Multi-Device Engineering Automation</h2>
+              <p class="lab-problem"><strong>Engineering Constraints &amp; Bottlenecks:</strong> Running stereo depth estimation, SLAM benchmarks, and robot training across personal hardware (dev workstation, dedicated GPU node, 24/7 low-power control node, and NAS) surfaces real infrastructure bottlenecks: slow cross-network reads on large datasets, local SSD exhaustion, GPU/CPU job contention, silent cross-region tunnel stalls, and multi-host configuration drift.</p>
+            </div>
+          </div>
+
+          <div class="lab-diagram-block">
+            <figure class="lab-diagram-frame">
+              <button type="button" class="lab-diagram-trigger" data-image="../../assets/home-ai-cluster-arch-en.svg" data-title="Home AI Compute Cluster &amp; Multi-Device Automation Topology" data-caption="Role-only sanitized view: Workstation connects via Private Relay and Control Node to schedule GPU Worker jobs against Append-Only NAS Cold Storage." aria-label="Enlarge home AI compute cluster topology diagram">
+                <img src="../../assets/home-ai-cluster-arch-en.svg" width="1120" height="468" alt="Home AI compute cluster architecture: Workstation and Private Relay connect to Control Node managing GPU(1)/CPU(2) dual queues, 30s dead-man's switch, and declarative IaC, orchestrating GPU Worker with 60 GB local LRU hot cache and Append-Only NAS Cold Storage" />
+              </button>
+              <figcaption class="lab-diagram-caption-bar">
+                <p class="lab-diagram-caption">System Topology (role-only sanitized: Workstation · Private Relay · Control Node · GPU Worker · NAS Cold Storage)</p>
+                <span class="lab-diagram-hint">Click to enlarge vector diagram</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lab-decisions" aria-labelledby="decisions-title">
+            <div class="lab-decisions-head">
+              <h3 id="decisions-title" class="lab-decisions-title">Key Architecture &amp; Engineering Trade-Offs</h3>
+              <p class="lab-decisions-note">Storage Isolation · Scheduling Boundaries · Safe Reloads · Declarative Ops</p>
+            </div>
+
+            <div class="lab-decision-grid">
+              <article class="lab-decision-item">
+                <h4 class="lab-decision-title"><span class="lab-decision-num num">01</span><span>Tiered Hot/Cold Data Pipeline</span></h4>
+                <p class="lab-decision-body">Treats the NAS as an append-only single source of truth, prohibiting automated scripts from deleting archived datasets. The compute node maintains a 60 GB local LRU hot cache that pulls datasets on demand by task hash and reuses them across runs, eliminating network I/O jitter within a fixed local SSD footprint.</p>
+              </article>
+
+              <article class="lab-decision-item">
+                <h4 class="lab-decision-title"><span class="lab-decision-num num">02</span><span>Heterogeneous Dual-Queue Scheduler &amp; Dashboard</span></h4>
+                <p class="lab-decision-body">Separates single-GPU and multi-core CPU workloads into isolated <code>GPU(1)</code> and <code>CPU(2)</code> queues, coordinating training, batch offline evaluation, and artifact archival alongside a lightweight web dashboard tracking VRAM, queue depth, and throughput in real time.</p>
+              </article>
+
+              <article class="lab-decision-item">
+                <h4 class="lab-decision-title"><span class="lab-decision-num num">03</span><span>High-Availability Networking &amp; 30s Dead-Man's Switch</span></h4>
+                <p class="lab-decision-body">To prevent silent lockouts during proxy and tunnel hot reloads, every network change runs behind a local 30-second dead-man's switch (config validation → controlled reload → end-to-end dual data-plane probes → automatic rollback to golden baseline on timeout), paired with a self-hosted encrypted relay for stable cross-region access.</p>
+              </article>
+
+              <article class="lab-decision-item">
+                <h4 class="lab-decision-title"><span class="lab-decision-num num">04</span><span>Declarative Deployment &amp; Automated Verification</span></h4>
+                <p class="lab-decision-body">Consolidates node provisioning, scheduled health checks, and multi-device status alerts into declarative deployment scripts. Every change must pass 300+ automated unit tests and independent code review so personal infrastructure never decays into brittle ad-hoc scripts.</p>
+              </article>
+            </div>
+          </div>
+
+          <p class="lab-future-note">Additional completed independent builds, including open-source bipedal robot hardware replications, will be documented over time.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Alex</span>
+        <div class="footer-actions">
+          <button type="button" class="text-link copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="Email Copied" aria-label="Reveal and copy contact email">Email (Click to Copy)</button>
+          <span class="email-reveal" hidden></span>
+          <a href="../../essays/">Engineering Notes (ZH)</a>
+          <a href="../"><span aria-hidden="true">←</span> Back Home</a>
+        </div>
+      </div>
+    </footer>
+
+    <span class="sr-only" id="copy-status" aria-live="polite"></span>
+
+    <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title" aria-describedby="media-caption">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <h2 id="media-title" class="dialog-title"></h2>
+          <button class="dialog-close" type="button" aria-label="Close architecture diagram preview">×</button>
+        </div>
+        <div class="dialog-stage dialog-stage-light">
+          <video id="dialog-video" controls playsinline preload="none" hidden aria-label="Demo video"></video>
+          <img id="dialog-image" alt="" hidden />
+        </div>
+        <div class="dialog-footer">
+          <p id="media-caption" class="dialog-caption"></p>
+          <a id="media-source" class="text-link" href="../" hidden>View Original Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
