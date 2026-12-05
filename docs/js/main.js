@@ -36,60 +36,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Hero Framed Artifact Switcher (U9 Track / Jump)
-  // ---------------------------------------------------------------------------
-  function initHeroArtifactSwitcher() {
-    const frameTrigger = document.getElementById("hero-frame-trigger");
-    const frameImg = document.getElementById("hero-frame-img");
-    const playCue = document.getElementById("hero-play-cue");
-    const titleEl = document.getElementById("hero-stage-title");
-    const subEl = document.getElementById("hero-stage-sub");
-    const tabs = Array.from(document.querySelectorAll("[data-hero-mode]"));
-
-    if (!frameTrigger || !frameImg || !tabs.length) return;
-
-    const pack = getLocalePack();
-    const modes = (pack && pack.heroModes) || {};
-    const playLabel = (pack && pack.ui && pack.ui.playVideo) || "▶ 播放视频";
-
-    function applyMode(key) {
-      const cfg = modes[key];
-      if (!cfg) return;
-
-      const imgSrc = resolveAsset(cfg.img);
-      const videoSrc = resolveAsset(cfg.video);
-      const posterSrc = resolveAsset(cfg.poster);
-
-      frameImg.src = imgSrc;
-      frameImg.alt = cfg.alt;
-      frameImg.classList.toggle("media-crop-letterbox", cfg.crop);
-
-      frameTrigger.dataset.video = videoSrc;
-      frameTrigger.dataset.poster = posterSrc;
-      frameTrigger.dataset.title = cfg.title;
-      frameTrigger.dataset.caption = cfg.caption;
-      frameTrigger.dataset.source = cfg.source;
-
-      if (playCue) {
-        playCue.innerHTML = `${playLabel} <span class="num">${cfg.duration}</span>`;
-      }
-      if (titleEl) titleEl.textContent = cfg.title;
-      if (subEl) subEl.textContent = cfg.sub;
-
-      for (const tab of tabs) {
-        const active = tab.dataset.heroMode === key;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", String(active));
-      }
-    }
-
-    for (const tab of tabs) {
-      tab.addEventListener("click", () => applyMode(tab.dataset.heroMode));
-    }
-  }
-
-  // ---------------------------------------------------------------------------
-  // 3. Research & Open-Source Point-Cloud Switcher
+  // 2. Research & Open-Source Point-Cloud Switcher
   // ---------------------------------------------------------------------------
   function initLidarSwitcher() {
     const video = document.getElementById("lidar-video");
@@ -137,7 +84,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Accessible Media Lightbox (<dialog>)
+  // 3. Accessible Media Lightbox (<dialog>)
   // ---------------------------------------------------------------------------
   function initLightbox() {
     const dialog = document.getElementById("media-dialog");
@@ -216,7 +163,7 @@
     dialog.addEventListener("close", resetMedia);
   }
 
-  // 5. Base64-Obfuscated Email Decode, Reveal & One-Click Copy
+  // 4. Base64-Obfuscated Email Decode, Reveal & One-Click Copy
   function initCopyEmail() {
     const buttons = Array.from(document.querySelectorAll("[data-email-b64]"));
     if (!buttons.length) return;
@@ -281,7 +228,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Sticky TOC Rail, Mobile Sheet / Popover & Unified ScrollSpy
+  // 5. Sticky TOC Rail, Mobile Sheet / Popover & Unified ScrollSpy
   // ---------------------------------------------------------------------------
   function initTocAndScrollSpy() {
     const toc = document.getElementById("page-toc");
@@ -514,7 +461,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 7. Essay Right-Rail TOC ScrollSpy
+  // 6. Essay Right-Rail TOC ScrollSpy
   // ---------------------------------------------------------------------------
   function initEssayTocSpy() {
     const toc = document.getElementById("essay-toc");
@@ -580,7 +527,6 @@
 
   function bootstrap() {
     initHeaderScroll();
-    initHeroArtifactSwitcher();
     initLidarSwitcher();
     initLightbox();
     initCopyEmail();
