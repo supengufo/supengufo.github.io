@@ -202,7 +202,7 @@
 
 .ledger-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 0.95fr);
   gap: 0;
 }
 
@@ -210,7 +210,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.3rem 1.05rem;
+  padding: 0.3rem 0.95rem;
   border-radius: var(--radius-sm);
   transition: color var(--duration-fast) var(--ease-calm),
     background-color var(--duration-fast) var(--ease-calm);
@@ -436,7 +436,7 @@
 }
 
 /* Responsive Breakpoints (Hero, Ledger, Experience) */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .ledger-sub {
     white-space: normal;
   }
