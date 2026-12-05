@@ -25,7 +25,6 @@
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#experience" data-nav-section="experience">Work</a>
           <a href="#open-source" data-nav-section="open-source">Open Source</a>
-          <a href="#essays" data-nav-section="essays">Notes &amp; Lab</a>
           <a href="#about" data-nav-section="about">About</a>
           <a class="lang-switch" href="../" data-lang-switch="zh" lang="zh-CN" aria-label="切换为中文">中</a>
         </nav>
@@ -45,7 +44,7 @@
               </div>
               <p class="hero-eyebrow">Mondo Robotics · Formerly DJI Automotive (now ZYT)</p>
               <h1 id="hero-title" class="hero-title">From Automotive Localization &amp; Mapping to Embodied Spatial Memory</h1>
-              <p class="hero-summary">I'm Alex. I spent five-plus years building automotive localization and mapping systems, shipping mass-production stereo VIO and SLAM, and tuning autonomous vehicles everywhere from racetracks to Munich city streets. Now I'm focused on embodied AI, working on how robots build persistent spatial memory in dynamic environments. This page collects my production vehicles, engineering notes, and side-lab builds.</p>
+              <p class="hero-summary">I'm Alex. I spent five-plus years building automotive localization and mapping systems, shipping mass-production stereo VIO and SLAM, and tuning autonomous vehicles everywhere from racetracks to Munich city streets. Now I'm focused on embodied AI, working on how robots build persistent spatial memory in dynamic environments. This page collects my production vehicles, open-source work, and publications.</p>
               <div class="hero-actions">
                 <a class="btn-primary" href="#experience">Selected Work &amp; Vehicle Demos <span aria-hidden="true">↓</span></a>
                 <div class="hero-direct-links">
@@ -266,7 +265,6 @@
                 </div>
                 <div class="entry-meta-row">
                   <p class="entry-tech">Stereo VIO · Tightly Coupled Wheel Pre-Integration · Square-Root QR Marginalization (FP32) · Multi-Temp &amp; Schur Self-Calibration</p>
-                  <a class="text-link" href="../essays/stereo-vio-mass-production.html">Read Stereo VIO Note (ZH) <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
@@ -436,47 +434,8 @@
         </div>
       </section>
 
-      <!-- Notes & Side Lab · 1+1 Symmetrical Editorial Cards -->
-      <section class="section-band" id="essays" aria-labelledby="essays-title">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="essays-title" class="section-title">Notes &amp; Side Lab</h2>
-            <p class="section-note">Production perception retrospectives &amp; after-hours builds</p>
-          </div>
-          <blockquote class="engineering-credo">
-            <p>I believe what defines the ceiling of a robotics system is rarely the flashiest module in a paper, but unglamorous fundamentals: spatio-temporal alignment, degradation boundaries, and closed-loop engineering. Below are my engineering retrospectives and after-hours lab.</p>
-          </blockquote>
-          <div class="feature-pair">
-            <a class="feature-card" href="../essays/stereo-vio-mass-production.html">
-              <div class="feature-card-body">
-                <p class="feature-card-kicker"><span class="feature-card-tag">Engineering Note</span><span class="feature-card-status num">2026.05 · 7 min · ZH</span></p>
-                <h3 class="feature-card-title">The Ceiling of Stereo VIO: Why Calibration Engineering Decides Production Performance</h3>
-                <p class="feature-card-summary">Starting from weighted normal equations and first-order kinematic errors, this note traces how spatio-temporal bias distorts state estimation and breaks down factory divide-and-conquer calibration, thermal compensation, and Schur-complement online self-calibration.</p>
-              </div>
-              <div class="feature-card-foot">
-                <p class="feature-card-specs num">Divide-and-Conquer · Multi-Temp Comp · Schur Gating · Mass Production</p>
-                <div class="feature-card-diagram"><img src="../assets/vio-calib-flow-en.svg" width="1120" height="468" loading="lazy" alt="Three-stage closed-loop stereo VIO calibration architecture: factory divide-and-conquer, multi-temp compensation, and Schur online self-calibration" /></div>
-                <span class="text-link feature-card-cta">Read in Chinese <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="feature-card" href="lab/">
-              <div class="feature-card-body">
-                <p class="feature-card-kicker"><span class="feature-card-tag">Side Lab</span><span class="feature-card-status">Home Compute Cluster · Always On</span></p>
-                <h3 class="feature-card-title">Home AI Compute Cluster &amp; Multi-Device Engineering Automation</h3>
-                <p class="feature-card-summary">Stepping outside big-tech infrastructure scaffolding, I built my own offline training, evaluation, and engineering automation stack across a dedicated GPU node, a 24/7 low-power control node, and an append-only NAS.</p>
-              </div>
-              <div class="feature-card-foot">
-                <p class="feature-card-specs num">60 GB LRU Hot Cache · GPU/CPU Dual Queues · 30s Switch · 300+ Tests</p>
-                <div class="feature-card-diagram"><img src="../assets/home-ai-cluster-arch-en.svg" width="1120" height="468" loading="lazy" alt="Home AI compute cluster topology overview" /></div>
-                <span class="text-link feature-card-cta">Enter Side Lab <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <!-- About & Now -->
-      <section class="section-band section-band-surface" id="about" aria-labelledby="archive-title">
+      <section class="section-band" id="about" aria-labelledby="archive-title">
         <div class="container">
           <div class="archive-grid">
             <figure class="portrait-wrap"><div class="portrait-frame"><img class="portrait-img" src="../assets/avatar-alex.jpg" width="360" height="360" alt="Alex" /></div></figure>
@@ -500,7 +459,6 @@
                   <button type="button" class="btn-quiet copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="Email Copied" aria-label="Reveal and copy contact email">Reveal &amp; Copy Email</button>
                   <span class="email-reveal email-reveal-box" hidden></span>
                   <a class="btn-quiet" href="https://github.com/supengufo" target="_blank" rel="noopener noreferrer">GitHub · @supengufo <span aria-hidden="true">↗</span></a>
-                  <a class="btn-quiet" href="lab/">Beyond Work · Side Lab <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </div>
@@ -553,7 +511,6 @@
               <li><a class="toc-link toc-link-l2" href="#publications" data-toc-target="publications">Publications</a></li>
             </ol>
           </li>
-          <li class="toc-group" data-toc-group="essays"><a class="toc-link toc-link-l1" href="#essays" data-toc-target="essays">Notes &amp; Lab</a></li>
           <li class="toc-group" data-toc-group="about"><a class="toc-link toc-link-l1" href="#about" data-toc-target="about">About</a></li>
         </ol>
       </nav>
@@ -567,7 +524,6 @@
       <div class="container footer-inner">
         <span>Alex</span>
         <div class="footer-actions">
-          <a href="lab/">Beyond Work · Side Lab <span aria-hidden="true">→</span></a>
           <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

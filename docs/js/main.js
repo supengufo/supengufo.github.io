@@ -313,7 +313,6 @@
       { id: "project-robocon", section: "experience", parent: "era-3" },
       { id: "oss-project", section: "open-source" },
       { id: "publications", section: "open-source" },
-      { id: "essays", section: "essays" },
       { id: "about", section: "about" },
     ];
 
