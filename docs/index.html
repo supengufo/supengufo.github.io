@@ -332,7 +332,11 @@
               </div>
               <div class="entry-content">
                 <h3 class="entry-title" lang="en">depth_clustering_ros</h3>
-                <p class="entry-body">纯 C++17 轻量化实现（解耦 PCL / OpenCV / ROS 等重型框架）的三维激光点云地面剔除与实例聚类核心库，采用预分配连续内存并支持多线束通用配置。单核 CPU 实测 nuScenes 32 线耗时 0.58 ms（1,713 FPS，1.09 MB 内存）、KITTI 64 线耗时 2.79 ms（359 FPS，3.61 MB 内存），较 10 Hz 激光雷达采样快两个数量级，为下游感知留出充裕算力余量。</p>
+                <p class="entry-body">纯 C++17 轻量化实现（解耦 PCL / OpenCV / ROS 等重型框架）的三维激光点云地面剔除与实例聚类核心库，采用预分配连续内存、支持多线束通用配置；单核 CPU 吞吐较 10 Hz 激光雷达采样快两个数量级，为下游感知留出充裕算力余量。</p>
+                <dl class="benchmark-list" aria-label="单核性能实测基准">
+                  <div class="benchmark-row"><dt>nuScenes 32 线（单核实测）</dt><dd class="num">0.58 ms · 1,713 FPS · 1.09 MB</dd></div>
+                  <div class="benchmark-row"><dt>KITTI 64 线（单核实测）</dt><dd class="num">2.79 ms · 359 FPS · 3.61 MB</dd></div>
+                </dl>
                 <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
                     <div class="artifact-media-box artifact-loop-wide artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="assets/ground-poster.jpg" src="assets/ground-demo.mp4" aria-label="实时地面点云分割"></video></div>

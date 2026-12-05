@@ -1,8 +1,37 @@
 /* ==========================================================================
-   Lower Home Sections · Essays, Archive
+   Lower Home Sections · Open Source Benchmarks, Essays, Archive
    ========================================================================== */
 
-/* 4. Notes & Side Lab · 1+1 Symmetrical Editorial Cards */
+/* 4. Open Source Single-Core Benchmark Ledger */
+.benchmark-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  max-width: 65ch;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.benchmark-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: var(--text-meta);
+}
+
+.benchmark-row dt {
+  color: var(--ink-muted);
+}
+
+.benchmark-row dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* 5. Notes & Side Lab · 1+1 Symmetrical Editorial Cards */
 .engineering-credo {
   margin: 0 0 var(--space-6);
   padding: 0.85rem 1.15rem;

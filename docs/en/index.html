@@ -332,7 +332,11 @@
               </div>
               <div class="entry-content">
                 <h3 class="entry-title">depth_clustering_ros</h3>
-                <p class="entry-body">Lightweight pure C++17 core library for 3D LiDAR ground removal and instance clustering, decoupled from heavy PCL, OpenCV, and ROS dependencies, using pre-allocated contiguous memory and multi-beam sensor configurations. Single-core CPU benchmarks reach 0.58 ms (1,713 FPS, 1.09 MB) on 32-beam nuScenes and 2.79 ms (359 FPS, 3.61 MB) on 64-beam KITTI, two orders of magnitude faster than a 10 Hz LiDAR scan.</p>
+                <p class="entry-body">Lightweight pure C++17 core library for 3D LiDAR ground removal and instance clustering, decoupled from heavy PCL, OpenCV, and ROS dependencies, using pre-allocated contiguous memory and multi-beam sensor configurations. Single-core throughput runs two orders of magnitude faster than a 10 Hz LiDAR scan, leaving generous compute headroom for downstream perception.</p>
+                <dl class="benchmark-list" aria-label="Single-core CPU performance benchmarks">
+                  <div class="benchmark-row"><dt>nuScenes 32-beam (Single-Core)</dt><dd class="num">0.58 ms · 1,713 FPS · 1.09 MB</dd></div>
+                  <div class="benchmark-row"><dt>KITTI 64-beam (Single-Core)</dt><dd class="num">2.79 ms · 359 FPS · 3.61 MB</dd></div>
+                </dl>
                 <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
                     <div class="artifact-media-box artifact-loop-wide artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="../assets/ground-poster.jpg" src="../assets/ground-demo.mp4" aria-label="Real-time ground segmentation"></video></div>
