@@ -230,16 +230,19 @@
                   <li><strong>统一视觉前端与跨时序重定位：</strong>针对行车远距与泊车鱼眼近距的视角及算力矛盾，主导行泊与 VIO 统一 NN-Feature 前端演进，平衡跨光照召回与亚像素跟踪精度；结合几何一致性检验与时序验证，解决地库重复结构与光照突变下的误匹配及重定位难题。</li>
                   <li><strong>语义几何融合建图与跨层闭环优化：</strong>面向跨层坡道与长距行车漂移及车端存储约束，主导设计融合 3D 语义车位、静态道路要素与稀疏视觉特征的轻量化地图表征、跨层闭环位姿图优化及局部增量更新，支撑多层地库长时稳定建图与复用。</li>
                 </ul>
-                <div class="entry-artifact-single">
+                <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
-                    <div class="artifact-still-box"><img src="assets/slam-garage-map.jpg" width="663" height="442" loading="lazy" alt="地库视觉特征跟踪与 3D 语义车位及稀疏点云建图可视化示意" /></div>
-                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">地库视觉特征跟踪与 3D 语义车位/稀疏点云建图可视化（脱敏示意）</p></figcaption>
+                    <div class="artifact-media-box artifact-loop-box"><video autoplay loop muted playsinline preload="metadata" poster="assets/slam-garage-map.jpg" src="assets/slam-garage-map.mp4" aria-label="地下车库记忆泊车 3D 语义建图与闭环定位"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">地下车库记忆泊车 3D 语义建图与闭环定位</p></figcaption>
+                  </figure>
+                  <figure class="artifact-frame">
+                    <div class="artifact-media-box artifact-loop-box artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="assets/slam-reloc-match.jpg" src="assets/slam-reloc-match.mp4" aria-label="跨视角特征重定位与 3D 稀疏点云轨迹匹配"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">跨视角特征重定位与 3D 稀疏点云轨迹匹配</p></figcaption>
                   </figure>
                 </div>
                 <div class="entry-meta-row"><p class="entry-tech">行泊一体 SLAM · NN-Feature 统一前端 · 3D 语义车位建图 · 跨层闭环优化</p></div>
               </div>
             </article>
-
             <article class="entry-row" id="project-vio">
               <div class="entry-rail">
                 <span class="entry-period num">2021 至 2022</span>
@@ -252,14 +255,14 @@
                   <li><strong>车规双目 VIO 紧耦合架构与数据迭代：</strong>主导前装滑窗非线性优化架构设计，实现双目、IMU 与轮速预积分紧耦合；引入基于 QR 边缘化（QR Marginalization）的后端求解，改善数值条件数并实现后端从 FP64 到 FP32 的精度无损降载；结合 FEJ 零空间保真、鲁棒核重加权与量产异常 Case 召回验证闭环，持续驱动复杂长尾工况下的精度与稳定性迭代。</li>
                   <li><strong>全链路产线标定与在线自标定体系：</strong>主导 IMU 硬件选型及全链路标定架构，设计单传感器分治与多温区温补的产线标定方案，以及基于可观性（Schur 补）激励门控的在线自标定算法，建立面向大规模制造的产线质量闭环与长尾归因机制，支撑数十万台级前装量产交付。</li>
                 </ul>
-                <div class="entry-artifact-single">
+                <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
-                    <div class="artifact-still-box">
-                      <img src="assets/vio-calib-rig.jpg" width="635" height="356" loading="lazy" alt="双目/多传感器模组自动化产线标定工位示意" />
-                    </div>
-                    <figcaption class="artifact-caption-bar">
-                      <p class="artifact-caption">双目/多传感器模组自动化产线标定工位示意</p>
-                    </figcaption>
+                    <div class="artifact-media-box artifact-loop-wide artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="assets/vio-tracking-demo.jpg" src="assets/vio-tracking-demo.mp4" aria-label="多视角视觉里程计光流追踪与 3D 语义建图实时输出"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">多视角视觉里程计光流追踪与 3D 语义建图实时输出</p></figcaption>
+                  </figure>
+                  <figure class="artifact-frame">
+                    <div class="artifact-media-box artifact-loop-wide"><video autoplay loop muted playsinline preload="metadata" poster="assets/vio-calib-rig.jpg" src="assets/vio-calib-rig.mp4" aria-label="双目/多传感器模组自动化产线标定工位"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">双目/多传感器模组自动化产线标定工位</p></figcaption>
                   </figure>
                 </div>
                 <div class="entry-meta-row">
@@ -477,12 +480,7 @@
       <section class="section-band section-band-surface" id="about" aria-labelledby="archive-title">
         <div class="container">
           <div class="archive-grid">
-            <figure class="portrait-wrap">
-              <div class="portrait-frame">
-                <img class="portrait-img" src="assets/avatar-alex.jpg" width="360" height="360" alt="Alex" />
-              </div>
-            </figure>
-
+            <figure class="portrait-wrap"><div class="portrait-frame"><img class="portrait-img" src="assets/avatar-alex.jpg" width="360" height="360" alt="Alex" /></div></figure>
             <div>
               <h2 id="archive-title" class="section-title">关于我</h2>
               <p class="archive-identity"><span lang="en">Alex</span> · 空间感知与机器人系统 · 深圳</p>

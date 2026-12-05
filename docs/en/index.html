@@ -230,16 +230,19 @@
                   <li><strong>Unified Visual Frontend &amp; Cross-Temporal Relocalization:</strong> Resolved the field-of-view and compute tension between long-range driving cameras and close-range fisheye parking cameras by unifying driving, parking, and VIO onto a single NN-Feature frontend, balancing cross-illumination recall with sub-pixel tracking accuracy; paired geometric consistency checks with temporal verification to eliminate false matches in repetitive garages and abrupt lighting shifts.</li>
                   <li><strong>Semantic-Geometric Mapping &amp; Multi-Floor Loop Closure:</strong> Addressed multi-floor ramp drift, long-route accumulation, and onboard storage constraints with a lightweight map combining 3D semantic parking slots, static road elements, and sparse visual features, backed by multi-floor pose-graph optimization and local incremental map updates for reliable long-term reuse.</li>
                 </ul>
-                <div class="entry-artifact-single">
+                <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
-                    <div class="artifact-still-box"><img src="../assets/slam-garage-map.jpg" width="663" height="442" loading="lazy" alt="Underground garage feature tracking, 3D semantic parking slots, and sparse map visualization" /></div>
-                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">Underground garage feature tracking, 3D semantic parking slots &amp; sparse map (anonymized)</p></figcaption>
+                    <div class="artifact-media-box artifact-loop-box"><video autoplay loop muted playsinline preload="metadata" poster="../assets/slam-garage-map.jpg" src="../assets/slam-garage-map.mp4" aria-label="Underground garage 3D semantic mapping and loop closure"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">Underground garage 3D semantic mapping &amp; loop closure</p></figcaption>
+                  </figure>
+                  <figure class="artifact-frame">
+                    <div class="artifact-media-box artifact-loop-box artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="../assets/slam-reloc-match.jpg" src="../assets/slam-reloc-match.mp4" aria-label="Cross-view feature relocalization and 3D sparse map matching"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">Cross-view feature relocalization &amp; 3D sparse map matching</p></figcaption>
                   </figure>
                 </div>
                 <div class="entry-meta-row"><p class="entry-tech">Integrated Driving-Parking SLAM · Unified NN-Feature Frontend · 3D Semantic Slot Mapping · Multi-Floor Loop Closure</p></div>
               </div>
             </article>
-
             <article class="entry-row" id="project-vio">
               <div class="entry-rail">
                 <span class="entry-period num">2021–2022</span>
@@ -252,14 +255,14 @@
                   <li><strong>Tightly Coupled Automotive Stereo VIO &amp; Data-Driven Iteration:</strong> Architected the production sliding-window nonlinear optimization backend tightly coupling stereo vision, IMU, and wheel-odometry pre-integration; introduced Square-Root QR Marginalization to improve numerical conditioning and transition the backend from FP64 to FP32 without accuracy loss; combined FEJ nullspace consistency, robust kernel reweighting, and field-failure recall loops to drive long-tail accuracy and stability.</li>
                   <li><strong>End-to-End Factory Calibration &amp; Online Self-Calibration:</strong> Led IMU hardware selection and full-pipeline calibration architecture, designing single-sensor divide-and-conquer factory calibration, multi-temperature thermal compensation, and observability-gated (Schur-complement) online self-calibration, alongside production yield gating and long-tail root-cause loops supporting hundreds of thousands of factory-installed vehicles.</li>
                 </ul>
-                <div class="entry-artifact-single">
+                <div class="entry-artifact-pair">
                   <figure class="artifact-frame">
-                    <div class="artifact-still-box">
-                      <img src="../assets/vio-calib-rig.jpg" width="635" height="356" loading="lazy" alt="Automated multi-sensor factory calibration rig for stereo camera and IMU modules" />
-                    </div>
-                    <figcaption class="artifact-caption-bar">
-                      <p class="artifact-caption">Automated multi-sensor factory calibration rig for stereo camera and IMU modules</p>
-                    </figcaption>
+                    <div class="artifact-media-box artifact-loop-wide artifact-loop-contain"><video autoplay loop muted playsinline preload="metadata" poster="../assets/vio-tracking-demo.jpg" src="../assets/vio-tracking-demo.mp4" aria-label="Multi-camera optical-flow tracking and real-time 3D odometry"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">Multi-camera optical-flow tracking &amp; real-time 3D odometry</p></figcaption>
+                  </figure>
+                  <figure class="artifact-frame">
+                    <div class="artifact-media-box artifact-loop-wide"><video autoplay loop muted playsinline preload="metadata" poster="../assets/vio-calib-rig.jpg" src="../assets/vio-calib-rig.mp4" aria-label="Automated factory calibration station for stereo and multi-sensor modules"></video></div>
+                    <figcaption class="artifact-caption-bar"><p class="artifact-caption">Automated factory calibration station for stereo/multi-sensor modules</p></figcaption>
                   </figure>
                 </div>
                 <div class="entry-meta-row">
@@ -477,12 +480,7 @@
       <section class="section-band section-band-surface" id="about" aria-labelledby="archive-title">
         <div class="container">
           <div class="archive-grid">
-            <figure class="portrait-wrap">
-              <div class="portrait-frame">
-                <img class="portrait-img" src="../assets/avatar-alex.jpg" width="360" height="360" alt="Alex" />
-              </div>
-            </figure>
-
+            <figure class="portrait-wrap"><div class="portrait-frame"><img class="portrait-img" src="../assets/avatar-alex.jpg" width="360" height="360" alt="Alex" /></div></figure>
             <div>
               <h2 id="archive-title" class="section-title">About</h2>
               <p class="archive-identity">Alex · Spatial Perception &amp; Robotics Systems · Shenzhen</p>

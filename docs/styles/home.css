@@ -421,16 +421,18 @@
   margin: 0;
 }
 
-.artifact-still-box {
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-frame);
+.artifact-media-box.artifact-loop-box {
+  aspect-ratio: 16 / 10;
+  background-color: #0c1118;
 }
 
-.artifact-still-box img {
-  width: 100%;
-  height: auto;
-  display: block;
+.artifact-media-box.artifact-loop-wide {
+  aspect-ratio: 16 / 9;
+  background-color: #0c1118;
+}
+
+.artifact-media-box.artifact-loop-contain video {
+  object-fit: contain;
 }
 
 .entry-artifact-pair {
@@ -442,6 +444,10 @@
 
 .entry-artifact-pair figure {
   margin: 0;
+}
+
+.entry-artifact-pair .artifact-caption {
+  text-wrap: balance;
 }
 
 .entry-meta-row {
@@ -547,5 +553,9 @@
 
   .entry-artifact-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artifact-media-box.artifact-loop-box.artifact-loop-contain {
+    aspect-ratio: 21 / 9;
   }
 }
