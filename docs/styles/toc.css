@@ -196,10 +196,6 @@
     display: none;
   }
 
-  #open-source .specimen-grid {
-    grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
-  }
-
   .page-toc {
     position: fixed;
     top: calc(var(--nav-h) + 2rem);

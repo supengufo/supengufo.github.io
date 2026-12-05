@@ -1,23 +1,15 @@
 (() => {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const langKey = (document.documentElement.lang || "zh")
     .toLowerCase()
     .startsWith("en")
     ? "en"
     : "zh";
-  const assetBase = document.documentElement.dataset.assetBase || "";
 
   function getLocalePack() {
     const store = window.SITE_I18N || {};
     return store[langKey] || store.zh || null;
-  }
-
-  function resolveAsset(path) {
-    if (!path) return "";
-    if (/^(https?:|\/|\.\.\/)/.test(path)) return path;
-    return `${assetBase}${path}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -36,55 +28,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Research & Open-Source Point-Cloud Switcher
-  // ---------------------------------------------------------------------------
-  function initLidarSwitcher() {
-    const video = document.getElementById("lidar-video");
-    const expandBtn = document.getElementById("lidar-expand-btn");
-    const captionEl = document.getElementById("lidar-caption");
-    const tabs = Array.from(document.querySelectorAll("[data-lidar-mode]"));
-    if (!video || !expandBtn || !tabs.length) return;
-
-    const pack = getLocalePack();
-    const modes = (pack && pack.lidarModes) || {};
-
-    if (reducedMotion.matches) {
-      video.pause();
-    }
-
-    for (const tab of tabs) {
-      tab.addEventListener("click", () => {
-        const cfg = modes[tab.dataset.lidarMode];
-        if (!cfg) return;
-
-        const src = resolveAsset(cfg.src);
-        const poster = resolveAsset(cfg.poster);
-
-        video.pause();
-        video.poster = poster;
-        video.src = src;
-        video.load();
-        if (!reducedMotion.matches) {
-          video.play().catch(() => {});
-        }
-
-        expandBtn.dataset.video = src;
-        expandBtn.dataset.poster = poster;
-        expandBtn.dataset.title = cfg.title;
-        expandBtn.dataset.caption = cfg.caption;
-        if (captionEl) captionEl.textContent = cfg.meta;
-
-        for (const other of tabs) {
-          const active = other === tab;
-          other.classList.toggle("is-active", active);
-          other.setAttribute("aria-selected", String(active));
-        }
-      });
-    }
-  }
-
-  // ---------------------------------------------------------------------------
-  // 3. Accessible Media Lightbox (<dialog>)
+  // 2. Accessible Media Lightbox (<dialog>)
   // ---------------------------------------------------------------------------
   function initLightbox() {
     const dialog = document.getElementById("media-dialog");
@@ -527,7 +471,6 @@
 
   function bootstrap() {
     initHeaderScroll();
-    initLidarSwitcher();
     initLightbox();
     initCopyEmail();
     initTocAndScrollSpy();

@@ -379,8 +379,30 @@
 }
 
 .entry-artifact-single figure,
-.europe-media-card {
+.entry-artifact-diagram figure {
   margin: 0;
+}
+
+.entry-artifact-diagram {
+  margin-top: 1.35rem;
+}
+
+.entry-diagram-btn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  display: block;
+  background-color: var(--bg-frame);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.entry-diagram-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .artifact-media-box.artifact-loop-box {
@@ -425,6 +447,31 @@
   margin: 0;
   font-size: var(--text-meta);
   color: var(--ink-muted);
+}
+
+.entry-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.oss-entries {
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-5);
+}
+
+.oss-pub-group {
+  border-top: 1px solid var(--line-hairline);
+}
+
+.oss-pub-group .entry-row:first-of-type {
+  padding-top: var(--space-5);
+  border-top: 0;
+}
+
+.oss-pub-group .entry-row:last-of-type {
+  padding-bottom: 0;
 }
 
 /* Responsive Breakpoints (Hero, Ledger, Experience) */

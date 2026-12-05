@@ -305,42 +305,6 @@ a {
   padding-bottom: 0;
 }
 
-.segmented {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--line-hairline);
-  gap: 2px;
-}
-
-.seg-item {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0.42rem 0.78rem;
-  border-radius: 3px;
-  font-size: var(--text-meta);
-  line-height: 1.25;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--duration-fast) var(--ease-calm),
-    color var(--duration-fast) var(--ease-calm);
-}
-
-.seg-item:hover {
-  color: var(--ink-primary);
-}
-
-.seg-item.is-active {
-  background-color: var(--bg-surface);
-  color: var(--ink-primary);
-  font-weight: 500;
-  box-shadow: 0 1px 2px rgba(17, 18, 20, 0.07);
-}
-
 /* Framed Artifact Mat (Dark Technical Media Embedded Calmly on Light Paper) */
 .artifact-frame {
   background-color: var(--bg-surface);
