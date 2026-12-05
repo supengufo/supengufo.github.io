@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="从后端带权正规方程与一阶运动学误差出发，剖析时空偏差对双目 VIO 的系统性破坏，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。" />
     <meta name="theme-color" content="#fafafa" />
-    <title>双目 VIO 的隐形胜负手：为什么最不 fancy 的标定，决定了系统上限 · Alex</title>
+    <title>双目 VIO 的系统上限：为什么最基础的标定工程，决定了量产表现 · Alex</title>
     <link rel="icon" href="../assets/avatar-alex.jpg" type="image/jpeg" />
     <link rel="preload" href="../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../styles/tokens.css" />
@@ -37,9 +37,9 @@
             <span class="essay-breadcrumb-sep" aria-hidden="true">/</span>
             <a class="essay-back-home" href="../index.html">作品集主页</a>
           </nav>
-          <h1 class="essay-title"><span class="essay-title-clause">双目 VIO 的隐形胜负手：</span><span class="essay-title-clause">为什么最不 fancy 的标定，决定了系统上限</span></h1>
+          <h1 class="essay-title"><span class="essay-title-clause">双目 VIO 的系统上限：</span><span class="essay-title-clause">为什么最基础的标定工程，决定了量产表现</span></h1>
           <p class="essay-abstract">
-            从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与“打补丁”死循环，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。
+            从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与局部调参失效，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。
           </p>
           <div class="essay-meta-bar">
             <span>作者：<span lang="en">Alex</span></span>
@@ -170,13 +170,10 @@
                   <a class="text-link essay-end-back" href="./index.html"><span aria-hidden="true">←</span> 全部笔记</a>
                   <a class="text-link essay-end-back" href="../index.html">返回主页</a>
                 </div>
-                <div class="email-b64-block">
-                  <div class="email-b64-row">
-                    <span class="essay-contact-label">技术交流</span>
-                    <code class="email-b64-code" lang="en">c3VwZW5nY2NAMTYzLmNvbQ==</code>
-                    <button type="button" class="btn-quiet copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="已解码并复制邮箱" aria-label="解码并复制联系邮箱">解码并复制邮箱</button>
-                  </div>
-                  <p class="email-b64-note">邮箱经 Base64 编码隐藏以防爬虫抓取，点击按钮自动解码并复制</p>
+                <div class="email-contact-row">
+                  <span class="essay-contact-label">技术交流</span>
+                  <button type="button" class="btn-quiet copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="已复制邮箱" aria-label="显示并复制联系邮箱">显示并复制邮箱</button>
+                  <span class="email-reveal email-reveal-box" hidden></span>
                 </div>
               </nav>
             </article>

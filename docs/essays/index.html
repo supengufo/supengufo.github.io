@@ -39,7 +39,7 @@
 
       <section class="essays-index-section" aria-label="技术笔记目录">
         <div class="container">
-          <nav class="tag-filter-bar" id="essay-tag-filters" aria-label="按标签筛选技术笔记">
+          <nav class="tag-filter-bar" id="essay-tag-filters" aria-label="按标签筛选技术笔记" hidden>
             <button type="button" class="tag-filter-btn is-active" data-tag="" aria-pressed="true">
               <span>全部</span><span class="tag-filter-count num">(1)</span>
             </button>
@@ -64,9 +64,9 @@
               </div>
               <div class="essay-index-main">
                 <h2 class="essay-index-title">
-                  <a class="essay-index-title-link" href="stereo-vio-mass-production.html">双目 VIO 的隐形胜负手：为什么最不 fancy 的标定，决定了系统上限</a>
+                  <a class="essay-index-title-link" href="stereo-vio-mass-production.html">双目 VIO 的系统上限：为什么最基础的标定工程，决定了量产表现</a>
                 </h2>
-                <p class="essay-index-summary">从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与“打补丁”死循环，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。</p>
+                <p class="essay-index-summary">从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与局部调参失效，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。</p>
                 <div class="essay-index-footer">
                   <div class="essay-inline-tags" aria-label="笔记标签">
                     <a class="essay-inline-tag" href="./index.html?tag=%E5%8F%8C%E7%9B%AE%20VIO" data-filter-tag="双目 VIO">双目 VIO</a>
@@ -93,7 +93,8 @@
       <div class="container footer-inner">
         <span lang="en">Alex</span>
         <div class="footer-actions">
-          <button type="button" class="text-link copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="已解码并复制邮箱" aria-label="解码并复制联系邮箱">联系邮箱（点击解码复制）</button>
+          <button type="button" class="text-link copy-email-btn" data-email-b64="c3VwZW5nY2NAMTYzLmNvbQ==" data-copied-label="已复制邮箱" aria-label="显示并复制联系邮箱">联系邮箱</button>
+          <span class="email-reveal" hidden></span>
           <a href="../index.html"><span aria-hidden="true">←</span> 返回主页</a>
         </div>
       </div>

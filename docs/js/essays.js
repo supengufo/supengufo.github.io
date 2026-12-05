@@ -13,9 +13,9 @@
       date: "2026.05",
       dateIso: "2026-05",
       readTime: "约 7 分钟",
-      title: "双目 VIO 的隐形胜负手：为什么最不 fancy 的标定，决定了系统上限",
+      title: "双目 VIO 的系统上限：为什么最基础的标定工程，决定了量产表现",
       summary:
-        "从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与“打补丁”死循环，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。",
+        "从后端带权正规方程与一阶运动学误差出发，剖析时空偏差如何导致系统性失真与局部调参失效，系统拆解出厂分治标定、多温区温补与基于 Schur 补门控的在线自标定工程体系。",
       tags: ["双目 VIO", "标定与状态估计", "量产架构"],
     },
   ];
@@ -159,9 +159,17 @@
     if (!filterBar || !listEl) return;
 
     const tags = aggregateTags(ESSAYS);
+    const showFilters = ESSAYS.length >= 3;
     let activeTag = readTagFromUrl();
 
     function renderFilters() {
+      if (!showFilters) {
+        filterBar.hidden = true;
+        filterBar.textContent = "";
+        return;
+      }
+
+      filterBar.hidden = false;
       filterBar.textContent = "";
 
       const allBtn = createFilterButton("全部", ESSAYS.length, "", !activeTag);

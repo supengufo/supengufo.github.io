@@ -53,7 +53,7 @@
         poster: "assets/u9-jump.jpg",
         duration: "01:41",
         title: "仰望 U9 · 飞跃障碍",
-        sub: "120 km/h 连续飞跃超 6 米 · 官方公开演示",
+        sub: "智驾侧项目负责人 · 120 km/h 连续飞跃超 6 米 · 官方公开演示",
         caption:
           "仰望汽车官方公开演示完整视频（保留原声）。项目为跨团队协同交付成果，个人担任智驾侧项目负责人，详见本页说明。",
         source: "https://www.bilibili.com/video/BV1yZrTYrE4q/",
@@ -230,9 +230,7 @@
     dialog.addEventListener("close", resetMedia);
   }
 
-  // ---------------------------------------------------------------------------
-  // 5. Base64-Obfuscated Email Decode & One-Click Copy
-  // ---------------------------------------------------------------------------
+  // 5. Base64-Obfuscated Email Decode, Reveal & One-Click Copy
   function initCopyEmail() {
     const buttons = Array.from(document.querySelectorAll("[data-email-b64]"));
     if (!buttons.length) return;
@@ -241,58 +239,48 @@
 
     async function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch {
-          // Fall through to legacy selection copy
-        }
+        try { await navigator.clipboard.writeText(text); return true; } catch {}
       }
       const helper = document.createElement("textarea");
       helper.value = text;
       helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.opacity = "0";
+      helper.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(helper);
       helper.select();
       let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } catch {
-        ok = false;
-      }
+      try { ok = document.execCommand("copy"); } catch {}
       helper.remove();
       return ok;
+    }
+
+    function revealEmail(slot, email) {
+      if (!slot || !slot.classList.contains("email-reveal")) return;
+      slot.textContent = "";
+      const link = document.createElement("a");
+      link.className = "email-reveal-link";
+      link.href = `mailto:${email}`;
+      link.textContent = email;
+      slot.appendChild(link);
+      slot.hidden = false;
     }
 
     for (const btn of buttons) {
       const originalLabel = btn.textContent.trim();
       btn.addEventListener("click", async () => {
         let email = "";
-        try {
-          email = window.atob(btn.dataset.emailB64 || "").trim();
-        } catch {
-          return;
-        }
+        try { email = window.atob(btn.dataset.emailB64 || "").trim(); } catch { return; }
         if (!email) return;
-        await copyText(email);
-
-        if (timers.has(btn)) {
-          clearTimeout(timers.get(btn));
-        }
-
-        btn.textContent = btn.dataset.copiedLabel || "已解码并复制邮箱";
+        const copied = await copyText(email);
+        revealEmail(btn.nextElementSibling, email);
+        if (timers.has(btn)) clearTimeout(timers.get(btn));
+        btn.textContent = copied ? btn.dataset.copiedLabel || "已复制邮箱" : "已显示邮箱";
         btn.classList.add("is-copied");
-        if (statusEl) {
-          statusEl.textContent = `已解码并复制邮箱 ${email}`;
-        }
-
-        const timer = setTimeout(() => {
+        if (statusEl) statusEl.textContent = copied ? `已复制邮箱 ${email}` : `联系邮箱 ${email}`;
+        timers.set(btn, setTimeout(() => {
           btn.textContent = originalLabel;
           btn.classList.remove("is-copied");
           timers.delete(btn);
-        }, 1800);
-        timers.set(btn, timer);
+        }, 2000));
       });
     }
   }
