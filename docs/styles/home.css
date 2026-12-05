@@ -462,6 +462,44 @@
   padding: 0.4rem;
 }
 
+.roots-block-media {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.roots-media-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  align-items: stretch;
+}
+
+.roots-media-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.roots-trophy-box {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: linear-gradient(180deg, #191713 0%, #25211b 78%, #312c24 100%);
+}
+
+.roots-trophy-btn {
+  position: absolute;
+  inset: 0;
+  padding: 0.3rem;
+  background: transparent;
+}
+
+.roots-trophy-btn img {
+  object-fit: contain;
+  object-position: center;
+}
+
 /* Responsive Breakpoints (Hero, Ledger, Experience) */
 @media (max-width: 1024px) {
   .hero-grid {
@@ -541,7 +579,12 @@
     border-top: 1px solid var(--line-hairline);
   }
 
-  .entry-artifact-pair {
+  .entry-artifact-pair,
+  .roots-media-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roots-trophy-box {
+    aspect-ratio: 6 / 5;
   }
 }
