@@ -309,8 +309,21 @@
   max-width: 520px;
 }
 
+.entry-artifact-single figure,
 .europe-media-card {
   margin: 0;
+}
+
+.artifact-still-box {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-frame);
+}
+
+.artifact-still-box img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .entry-artifact-pair {

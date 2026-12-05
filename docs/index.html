@@ -222,11 +222,22 @@
               <div class="entry-content">
                 <h3 class="entry-title">记忆泊车与记忆行车 SLAM 系统</h3>
                 <ul class="entry-list">
-                  <li><strong>行泊一体建图与定位架构定型：</strong>统筹记忆泊车与记忆行车两大核心功能的建图定位架构定型与工程交付，支撑复杂地库跨层记忆泊车与城市道路记忆行车规模化量产。</li>
-                  <li><strong>统一视觉前端权衡与跨时序重定位：</strong>针对行车远距高速与泊车鱼眼近距在视角畸变及车端算力上的矛盾，主导行车、泊车与 VIO 统一的 NN-Feature 前端架构权衡与落地，在跨光照召回率与亚像素跟踪精度间取得平衡；结合几何一致性约束与跨帧时序验证，解决地库大尺度重复结构与复杂光照变化下的误匹配与跨时序重定位难题。</li>
+                  <li><strong>行泊一体 SLAM 架构定型与量产落地：</strong>统筹记忆泊车与记忆行车的建图定位架构定型，在车规级算力与存储约束下支撑复杂跨层地库记忆泊车与城市道路记忆行车多车型规模化量产。</li>
+                  <li><strong>统一视觉前端与跨时序重定位：</strong>针对行车远距与泊车鱼眼近距的视角及算力矛盾，主导行泊与 VIO 统一 NN-Feature 前端演进，平衡跨光照召回与亚像素跟踪精度；结合几何一致性检验与时序验证，解决地库重复结构与光照突变下的误匹配及重定位难题。</li>
+                  <li><strong>语义几何融合建图与跨层闭环优化：</strong>面向跨层坡道与长距行车漂移及车端存储约束，主导设计融合 3D 语义车位、静态道路要素与稀疏视觉特征的轻量化地图表征、跨层闭环位姿图优化及局部增量更新，支撑多层地库长时稳定建图与复用。</li>
                 </ul>
+                <div class="entry-artifact-single">
+                  <figure class="artifact-frame">
+                    <div class="artifact-still-box">
+                      <img src="assets/slam-garage-map.jpg" width="663" height="442" loading="lazy" alt="地库视觉特征跟踪与 3D 语义车位及稀疏点云建图可视化示意" />
+                    </div>
+                    <figcaption class="artifact-caption-bar">
+                      <p class="artifact-caption">地库视觉特征跟踪与 3D 语义车位/稀疏点云建图可视化（脱敏示意）</p>
+                    </figcaption>
+                  </figure>
+                </div>
                 <div class="entry-meta-row">
-                  <p class="entry-tech">行泊一体 SLAM · NN-Feature 统一前端 · 几何与时序验证 · 跨层建图</p>
+                  <p class="entry-tech">行泊一体 SLAM · NN-Feature 统一前端 · 3D 语义车位建图 · 跨层闭环优化</p>
                 </div>
               </div>
             </article>
@@ -242,6 +253,16 @@
                   <li><strong>双目 VIO 紧耦合架构与退化防御：</strong>主导前装双目 VIO 核心架构设计，实现轮速预积分紧耦合（含打滑检测与尺度异常隔离）与 Local Map 局部建图优化；面向弱纹理、动态遮挡、光照突变及颠簸工况，构建动态特征降权与信息矩阵退化监测机制，保障复杂道路下的定位精度与稳定性。</li>
                   <li><strong>全链路产线标定与在线自标定体系：</strong>主导 IMU 硬件选型及全链路标定架构，设计单传感器分治与多温区温补的产线标定方案，以及基于可观性（Schur 补）激励门控的在线自标定算法，建立面向大规模制造的产线质量闭环与长尾归因机制，支撑数十万台级前装量产交付。</li>
                 </ul>
+                <div class="entry-artifact-single">
+                  <figure class="artifact-frame">
+                    <div class="artifact-still-box">
+                      <img src="assets/vio-calib-rig.jpg" width="635" height="356" loading="lazy" alt="双目与多传感器模组自动化产线标定工位：机械臂多姿态激励与背光 AprilGrid 标定板" />
+                    </div>
+                    <figcaption class="artifact-caption-bar">
+                      <p class="artifact-caption">双目/多传感器模组自动化产线标定工位示意（机械臂多姿态激励与背光 AprilGrid）</p>
+                    </figcaption>
+                  </figure>
+                </div>
                 <div class="entry-meta-row">
                   <p class="entry-tech">双目 VIO · 轮速预积分紧耦合 · 退化监测 · 多温区标定与 Schur 补自标定</p>
                   <a class="text-link" href="essays/stereo-vio-mass-production.html">阅读双目 VIO 架构笔记 <span aria-hidden="true">→</span></a>
