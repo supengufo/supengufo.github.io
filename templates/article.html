@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ asset_prefix }}vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="{{ asset_prefix }}styles/writing.css" />
+    <script src="{{ asset_prefix }}vendor/katex/katex.min.js" defer></script>
+    <script src="{{ asset_prefix }}vendor/katex/auto-render.min.js" defer></script>
+    <script defer>
+      document.addEventListener("DOMContentLoaded", function () {
+        var prose = document.querySelector(".writing-prose");
+        if (prose && typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(prose, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    </script>
+{% endblock %}
+
+{% block content %}
+      <header class="article-header">
+        <div class="container">
+          <nav class="article-breadcrumb" aria-label="Breadcrumb">
+            <a class="article-crumb" href="{{ home_href }}">{{ locale.writing.home_crumb }}</a>
+            <span class="article-crumb-sep" aria-hidden="true">/</span>
+            <a class="article-crumb" href="{{ writing_index_href }}">{{ locale.writing.back_writing }}</a>
+          </nav>
+          <h1 class="article-title">{{ article.title }}</h1>
+          {%- if article.summary %}
+          <p class="article-abstract">{{ article.summary }}</p>
+          {%- endif %}
+          <div class="article-meta-bar">
+            <time class="num" datetime="{{ article.date }}">{{ article.date }}</time>
+            {%- if article.tags %}
+            <div class="article-tags">
+              {%- for tag in article.tags %}
+              <span class="article-tag">{{ tag }}</span>{% if not loop.last %}<span class="writing-tag-sep" aria-hidden="true">·</span>{% endif %}
+              {%- endfor %}
+            </div>
+            {%- endif %}
+          </div>
+        </div>
+      </header>
+
+      <div class="article-main">
+        <div class="container">
+          <div class="article-layout{% if not article.toc %} article-layout-single{% endif %}">
+            <article class="writing-prose">
+              {{ article.body_html | safe }}
+              <nav class="article-end-nav" aria-label="{{ locale.writing.prev_next_home }}">
+                <a class="text-link" href="{{ writing_index_href }}">← {{ locale.writing.prev_next_home }}</a>
+                <a class="text-link" href="{{ home_href }}">{{ locale.writing.back_home }}</a>
+              </nav>
+            </article>
+
+            {%- if article.toc %}
+            <aside class="article-toc" id="essay-toc" aria-label="{{ locale.writing.toc_title }}">
+              <p class="article-toc-title">{{ locale.writing.toc_title }}</p>
+              <ol class="article-toc-list">
+                {%- for h2 in article.toc %}
+                <li>
+                  <a class="article-toc-link" href="#{{ h2.id }}" data-essay-toc-target="{{ h2.id }}">{{ h2.text }}</a>
+                  {%- if h2.children %}
+                  <ol class="article-toc-sublist">
+                    {%- for h3 in h2.children %}
+                    <li>
+                      <a class="article-toc-link article-toc-sublink" href="#{{ h3.id }}" data-essay-toc-target="{{ h3.id }}" data-essay-toc-parent="{{ h2.id }}">{{ h3.text }}</a>
+                    </li>
+                    {%- endfor %}
+                  </ol>
+                  {%- endif %}
+                </li>
+                {%- endfor %}
+              </ol>
+            </aside>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+{% endblock %}

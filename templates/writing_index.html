@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ asset_prefix }}styles/writing.css" />
+{% endblock %}
+
+{% block content %}
+      <section class="writing-hero" aria-labelledby="writing-title">
+        <div class="container">
+          <h1 id="writing-title" class="writing-title">{{ locale.writing.heading }}</h1>
+          <p class="writing-lead">{{ locale.writing.lead }}</p>
+        </div>
+      </section>
+
+      <section class="writing-index-section" aria-label="{{ locale.writing.heading }}">
+        <div class="container">
+          {%- if articles %}
+          <div class="writing-list">
+            {%- for item in articles %}
+            <article class="writing-item">
+              <div class="writing-item-meta">
+                <time class="writing-item-date num" datetime="{{ item.date }}">{{ item.date }}</time>
+                {%- if item.lang_badge %}
+                <span class="writing-lang-badge" lang="en">{{ item.lang_badge }}</span>
+                {%- endif %}
+              </div>
+              <div class="writing-item-main">
+                <h2 class="writing-item-title">
+                  <a class="writing-item-link" href="{{ item.href }}"{% if item.content_lang %} lang="{{ item.content_lang }}"{% endif %}>{{ item.title }}</a>
+                </h2>
+                {%- if item.summary %}
+                <p class="writing-item-summary">{{ item.summary }}</p>
+                {%- endif %}
+                <div class="writing-item-footer">
+                  {%- if item.tags %}
+                  <div class="writing-inline-tags">
+                    {%- for tag in item.tags %}
+                    <span class="writing-tag">{{ tag }}</span>{% if not loop.last %}<span class="writing-tag-sep" aria-hidden="true">·</span>{% endif %}
+                    {%- endfor %}
+                  </div>
+                  {%- endif %}
+                  <a class="text-link writing-read-link" href="{{ item.href }}">{{ locale.writing.read_more }} <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+          {%- else %}
+          <div class="writing-empty" role="status">
+            <p class="writing-empty-eyebrow num">00 · {{ locale.writing.empty_title }}</p>
+            <p class="writing-empty-body">{{ locale.writing.empty_body }}</p>
+            <a class="btn-quiet" href="{{ home_href }}">← {{ locale.writing.back_home }}</a>
+          </div>
+          {%- endif %}
+        </div>
+      </section>
+{% endblock %}

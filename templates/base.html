@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.html_lang }}"{% if asset_prefix %} data-asset-base="{{ asset_prefix }}"{% endif %}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {%- if is_zh_root %}
+    <script>try{var l=localStorage.getItem("site_lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(l==="en"||(!l&&!/^zh/i.test(b)))location.replace("en/"+location.hash);}catch(e){}</script>
+    {%- endif %}
+    <meta name="description" content="{{ page_description }}" />
+    <meta name="theme-color" content="{{ common.theme_color }}" />
+    <title>{{ page_title }}</title>
+    <link rel="icon" href="{{ asset_prefix }}{{ common.avatar }}" type="image/jpeg" />
+    <link rel="preload" href="{{ asset_prefix }}assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{ asset_prefix }}styles/tokens.css" />
+    <link rel="stylesheet" href="{{ asset_prefix }}styles/base.css" />
+    {%- block extra_head %}{% endblock %}
+    <script src="{{ asset_prefix }}js/lang.js" defer></script>
+    <script src="{{ asset_prefix }}js/main.js" defer></script>
+  </head>
+  <body id="top"{% if body_class %} class="{{ body_class }}"{% endif %}>
+    <a class="skip-link" href="#main">{{ locale.skip_link }}</a>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ brand_href }}"{% if lang == 'zh' %} lang="en"{% endif %}>{{ common.brand }}</a>
+        <nav class="site-nav" aria-label="{{ locale.nav_aria }}">
+          <a href="{{ nav_work_href }}"{% if active_nav == 'home' %} data-nav-section="experience"{% endif %}>{{ locale.nav.work }}</a>
+          <a href="{{ nav_writing_href }}"{% if active_nav == 'writing' %} class="is-current" aria-current="page"{% endif %}>{{ locale.nav.writing }}</a>
+          <a href="{{ nav_oss_href }}"{% if active_nav == 'home' %} data-nav-section="open-source"{% endif %}>{{ locale.nav.open_source }}</a>
+          <a href="{{ nav_about_href }}"{% if active_nav == 'home' %} data-nav-section="about"{% endif %}>{{ locale.nav.about }}</a>
+          <a class="lang-switch" href="{{ lang_switch_href }}" data-lang-switch="{{ locale.nav.lang_switch_target }}"{% if not preserve_lang_hash %} data-preserve-hash="false"{% endif %} lang="{{ locale.nav.lang_switch_lang }}" aria-label="{{ locale.nav.lang_switch_aria }}">{{ locale.nav.lang_switch_label }}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {%- block content %}{% endblock %}
+    </main>
+
+    {%- block after_main %}{% endblock %}
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span{% if lang == 'zh' %} lang="en"{% endif %}>{{ common.brand }}</span>
+        <div class="footer-actions">
+          <a href="#top">{{ locale.footer.back_to_top }} <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    <span class="sr-only" id="copy-status" aria-live="polite"></span>
+
+    {%- block dialogs %}{% endblock %}
+  </body>
+</html>
