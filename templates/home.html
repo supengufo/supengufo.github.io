@@ -200,8 +200,12 @@
             <div>
               <h2 id="archive-title" class="section-title">{{ locale.about.title }}</h2>
               <p class="archive-identity">{% if locale.about.identity_prefix %}<span lang="en">{{ locale.about.identity_prefix }}</span>{% endif %}{{ locale.about.identity_suffix }}</p>
+              {%- if locale.about.story %}
               <p class="about-story">{{ locale.about.story }}</p>
+              {%- endif %}
+              {%- if locale.about.credentials %}
               <p class="about-credentials">{{ locale.about.credentials }}</p>
+              {%- endif %}
               {%- if locale.about.core_focus_items %}
               <div class="about-focus" aria-labelledby="focus-title">
                 <h3 id="focus-title" class="about-focus-title">{{ locale.about.core_focus_title }}</h3>
@@ -212,7 +216,7 @@
                 </ul>
               </div>
               {%- endif %}
-
+              {%- if locale.about.now_items %}
               <div class="about-now" aria-labelledby="now-title">
                 <h3 id="now-title" class="about-now-title"><span class="about-now-dot" aria-hidden="true"></span><span>{{ locale.about.now_title_prefix }}{% if locale.about.now_title_en %}<span lang="en">{{ locale.about.now_title_en }}</span>{% endif %}</span></h3>
                 <ul class="about-now-list">
@@ -221,8 +225,10 @@
                   {%- endfor %}
                 </ul>
               </div>
-
+              {%- endif %}
+              {%- if locale.about.invite %}
               <p class="archive-invite">{{ locale.about.invite }}</p>
+              {%- endif %}
               <div class="archive-contact">
                 <div class="email-contact-row">
                   <button type="button" class="btn-quiet copy-email-btn" data-email-b64="{{ common.email_b64 }}" data-copied-label="{{ locale.about.email_copied_label }}" aria-label="{{ locale.about.email_aria }}">{{ locale.about.email_btn_label }}</button>
