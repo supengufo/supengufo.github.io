@@ -2,10 +2,10 @@
 id: project-europe
 era: era-2
 period: 2025–2026
-role: Project Lead · 20+ Cross-Functional Team
+role: Project Lead · 20+ Cross-Functional Team (10+ Core R&D)
 title: "European ADAS Platform: 0-to-1 Architecture & Road Validation"
 toc_label: European ADAS
-tech: Highway / Urban NOA · UN R79 / R171 (DCAS) · ISA · Commercial Map Integration · GDPR Data Loop
+tech: Highway / Urban NOA · UN R79 / R171 (DCAS) · ISA · Lightweight Vector AD Map / SD Map · GDPR Compliance
 source_url: https://www.bilibili.com/video/BV1oQJ66tE7j/
 source_label: Official Video (Bilibili)
 media_layout: pair
@@ -36,9 +36,9 @@ media:
     alt: German Autobahn 120 km/h and complex scenarios road test frame
 ---
 
-- **European Architecture Definition & Regulatory Decomposition:** Balanced platform hardware reuse costs against long-range and wide-FoV sensing redundancy under EU ISA mandates, UN R79, and UN R171 (DCAS), accounting for German unrestricted Autobahn speeds and multi-lane roundabouts to finalize the European sensor suite and highway/urban NOA system architecture.
-- **Commercial Map Integration & GDPR-Compliant Data Loop:** Led commercial map vendor evaluation, engineering integration, and SIL/VIL plus German road validation to satisfy highway/urban NOA navigation priors and strict ISA speed-limit requirements; under GDPR data sovereignty rules, co-architected the cross-border data loop covering anonymization, EU cloud isolation, and compliant transfer with infrastructure and legal teams.
-- **20+ Cross-Functional Delivery & Munich Street PoC:** Partnered with 20+ engineers across perception, system architecture, vehicle integration, HMI, compliance, and testing to deploy from scratch onto Munich city streets, establishing cross-region workflows and passing complex road acceptance on an ID. Buzz prototype for a top European OEM PoC milestone.
+- **Project Preparation, Field Research & Architecture Definition:** Independently initiated the European ADAS platform project and conducted upfront field research in Europe, leading vehicle selection, sensor suite configuration, and feature adaptation; balanced platform hardware reuse against long-range and wide-FoV sensing redundancy under EU ISA, UN R79, and UN R171 (DCAS) regulations to finalize the European highway/urban NOA architecture.
+- **European NOA Map Definition & GDPR Compliance:** Co-defined a lightweight vector AD map with an overseas map vendor, contributing to SD Map data layers, attributes, and interface specifications, and driving heterogeneous matching between IVI navigation routes and the AD map across SIL/VIL and German road validation; under GDPR data sovereignty rules, co-architected anonymization, EU cloud isolation, and compliant cross-border data transfer with infrastructure and legal teams.
+- **Cross-Functional Leadership & Munich Road Validation:** Built and coordinated a 20+ cross-functional team (including 10+ core R&D engineers) across R&D, testing, program management, and data compliance; partnered with the solutions team to deliver live vehicle demonstrations to European OEM customers, securing a PoC opportunity and completing ID. Buzz vehicle porting, system integration, and Munich urban/highway road validation.
 
 <!-- obsidian-preview-start -->
 ![Munich Urban Road Test](assets/europe-munich.jpg)

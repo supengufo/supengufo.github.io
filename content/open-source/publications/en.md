@@ -3,7 +3,7 @@ id: publications
 papers:
   - id: pub-tim
     year: "2021"
-    role: IEEE TIM · Journal · 2nd Author
+    role: IEEE TIM · SCI Journal · 2nd Author
     title: 3-D Dense Rangefinder Sensor With a Low-Cost Scanning Mechanism
     tech: "IEEE Transactions on Instrumentation and Measurement (TIM), Vol. 70, pp. 1-11, Art. no. 7500411 (2021) · DOI: 10.1109/TIM.2020.3016415"
     links:
@@ -34,7 +34,7 @@ papers:
 
 ## pub-tim
 
-Addressed the high cost of multi-beam LiDARs by designing a low-cost dense 3D rangefinder combining a sparse LiDAR, camera, brushless motor, and crank-rocker scanning mechanism, delivering high-dynamic point-cloud registration, uncertainty modeling, and image-fused 3D object pose estimation.
+Built a system-level measurement uncertainty model for a low-cost dense 3D LiDAR scanning rangefinder, combining high-dynamic point-cloud registration and multi-sensor fusion to achieve accurate pose estimation from low-cost hardware.
 
 ## pub-rcar
 

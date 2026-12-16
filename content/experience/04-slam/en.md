@@ -2,10 +2,10 @@
 id: project-slam
 era: era-2
 period: 2022–2024
-role: Technical Lead · Integrated Driving & Parking SLAM
+role: Technical Lead · Integrated SLAM · 3-Engineer Team · Multi-Model Production
 title: Memory Parking & Memory Driving Integrated SLAM System
 toc_label: Integrated SLAM
-tech: Integrated Driving-Parking SLAM · Unified NN-Feature Frontend · 3D Semantic Slot Mapping · Multi-Floor Loop Closure
+tech: Integrated Driving-Parking SLAM · Keyframe SuperPoint + KLT Shared Frontend · Road Semantic Graph Matching · Multi-Floor Loop Closure
 media_layout: pair
 media:
   - type: loop_video
@@ -22,9 +22,9 @@ media:
     aria_label: Cross-view feature relocalization and 3D sparse map matching
 ---
 
-- **Integrated Driving-Parking SLAM Architecture & Production Rollout:** Defined the unified mapping and localization architecture for Memory Parking and Memory Driving, delivering multi-floor underground garage parking and urban memory driving across multiple mass-production vehicle lines under strict automotive compute and storage budgets.
-- **Unified Visual Frontend & Cross-Temporal Relocalization:** Resolved the field-of-view and compute tension between long-range driving cameras and close-range fisheye parking cameras by unifying driving, parking, and VIO onto a single NN-Feature frontend, balancing cross-illumination recall with sub-pixel tracking accuracy; paired geometric consistency checks with temporal verification to eliminate false matches in repetitive garages and abrupt lighting shifts.
-- **Semantic-Geometric Mapping & Multi-Floor Loop Closure:** Addressed multi-floor ramp drift, long-route accumulation, and onboard storage constraints with a lightweight map combining 3D semantic parking slots, static road elements, and sparse visual features, backed by multi-floor pose-graph optimization and local incremental map updates for reliable long-term reuse.
+- **Memory Driving Road Semantic Map Localization:** Led a 3-engineer localization and mapping team delivering integrated driving and parking SLAM across multiple mass-production vehicle models; owned road semantic map localization using Graph Matching to associate static perception elements with map poses, backed by an independent backend performing multi-frame joint optimization for stable urban localization.
+- **Keyframe SuperPoint + KLT Shared Visual Frontend:** Refactored the shared visual frontend across driving, parking, and VIO into a keyframe SuperPoint + KLT pipeline, lowering compute load, codebase complexity, and maintenance cost while maintaining accuracy; after launch, the calibration module also reused this frontend, paired with geometric consistency and temporal verification to handle repetitive garages and abrupt lighting shifts.
+- **Lightweight Memory Parking Mapping & Multi-Floor Loop Closure:** Addressed multi-floor ramp drift and onboard storage budgets with a lightweight map fusing 3D semantic parking slots, static road elements, and sparse visual features, backed by multi-floor pose-graph loop closure and local incremental map updates for reliable production deployment.
 
 <!-- obsidian-preview-start -->
 ![Underground Garage 3D Semantic Mapping](assets/slam-garage-map.jpg)

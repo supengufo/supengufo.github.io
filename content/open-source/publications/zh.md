@@ -3,7 +3,7 @@ id: publications
 papers:
   - id: pub-tim
     year: "2021"
-    role: IEEE TIM · 期刊 · 二作
+    role: IEEE TIM · SCI 期刊 · 二作
     title: 3-D Dense Rangefinder Sensor With a Low-Cost Scanning Mechanism
     title_lang: en
     tech: "IEEE Transactions on Instrumentation and Measurement (TIM), Vol. 70, pp. 1-11, Art. no. 7500411 (2021) · DOI: 10.1109/TIM.2020.3016415"
@@ -38,7 +38,7 @@ papers:
 
 ## pub-tim
 
-针对高线束激光雷达成本高昂的问题，提出由低线束雷达、相机、无刷电机与曲柄连杆扫描机构组成的低成本三维稠密测距传感器，完成高动态点云配准、测量不确定度分析及融合图像的三维目标位姿估计。
+面向低成本三维稠密激光扫描测距方案，构建系统级测量不确定度模型，结合高动态点云配准与多传感器融合解决低成本传感器的高精度位姿估计问题。
 
 ## pub-rcar
 

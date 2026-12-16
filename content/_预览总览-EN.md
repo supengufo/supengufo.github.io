@@ -4,7 +4,7 @@
 
 ## Selected Work & Production Systems
 
-### 2026.06–Present · Mondo Robotics
+### May 2026–Present · Mondo Tech
 ![[experience/01-mondo/en]]
 
 ### 2021.01–2026.05 · DJI Automotive (now ZYT)

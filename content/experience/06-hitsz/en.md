@@ -2,7 +2,7 @@
 id: project-campus
 era: era-3
 period: 2018.09–2021.01
-role: Control Science & Engineering · M.Eng.
+role: Control Science & Engineering · M.Eng. (Recommended) · NROS Lab
 title: Autonomous Campus Delivery Robot & 3D LiDAR SLAM
 toc_label: HITSZ (M.Eng.)
 tech: 3D LiDAR SLAM · Multi-Sensor Calibration · Large-Scale Loop Relocalization · Real-Time Point-Cloud Segmentation

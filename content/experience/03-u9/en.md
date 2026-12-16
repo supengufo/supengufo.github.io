@@ -2,10 +2,10 @@
 id: project-u9
 era: era-2
 period: 2024–2025
-role: AD Project Lead · 4–5 Cross-Module Engineers
+role: AD Function Lead · 5-Engineer Cross-Module Team
 title: Yangwang U9 High-Speed, High-Dynamic Autonomous Driving
 toc_label: Yangwang U9
-tech: Multi-Sensor Fusion Localization · Motion-State & Chi-Squared Gating · Active Suspension Co-Control · Vehicle Integration
+tech: GNSS/IMU/Wheel/VIO ESKF Localization · Dynamic Process Noise & Chi-Squared Gating · Active Suspension Co-Tuning · Vehicle Integration
 source_url: https://www.bilibili.com/video/BV1ykNoeuEsZ/
 source_label: Official Source
 media_layout: pair
@@ -37,8 +37,8 @@ media:
     alt: Yangwang U9 autonomous obstacle jumping official demonstration
 ---
 
-- **Cross-Module System Design & Full-Vehicle Delivery:** Collaborated with 4–5 cross-module engineers and OEM teams to lead the autonomous-driving architecture for day/night and challenging-lighting circuit driving, plus continuous obstacle jumping at 120 km/h (clearing over 6 m per jump across water pits, spike strips, and colored smoke), integrating perception, localization, planning, and active chassis suspension on production vehicles.
-- **Extreme-Dynamics Multi-Sensor Localization:** Led core multi-sensor fusion localization under extreme acceleration, high-curvature cornering, four-wheel airborne phases (instantaneous loss of wheel-odometry and planar motion constraints), and high-G landing impacts (transient IMU saturation and motion blur), designing motion-state classification and chi-squared residual gating for outlier isolation and rapid re-convergence to maintain non-divergent state estimation, stable high-speed tracking, and millisecond jump-trigger timing.
+- **AD Architecture, Team Coordination & OEM Integration:** Served as autonomous-driving function lead responsible for system architecture, task breakdown, and interface design across a 5-engineer team spanning perception, localization, planning/control, and system software; co-tuned active suspension integration with the OEM to validate day/night autonomous circuit driving and 120 km/h continuous obstacle jumps (clearing over 6 m per jump across water pits, spike strips, and colored smoke).
+- **High-Dynamic ESKF Multi-Sensor Localization:** Designed and implemented an ESKF fusion localization framework combining GNSS, IMU, wheel odometry, and VIO to handle extreme acceleration, high-curvature cornering, four-wheel airborne phases (loss of wheel-odometry and planar constraints), and high-G landing impacts (transient IMU saturation and motion blur), applying motion-state classification, dynamic process-noise adaptation, and chi-squared residual gating for outlier isolation and rapid re-convergence to preserve non-divergent state estimation and millisecond jump-trigger timing.
 
 <!-- obsidian-preview-start -->
 ![Yangwang U9 Track](assets/u9-track.jpg)

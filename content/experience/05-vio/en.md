@@ -2,10 +2,10 @@
 id: project-vio
 era: era-2
 period: 2021–2022
-role: Core Algorithm Engineer · Hundreds of Thousands of Units Shipped
+role: Stereo VIO & Calibration Subsystem Lead · TI TDA4 · Hundreds of Thousands Shipped
 title: Mass-Production Stereo VIO & End-to-End Calibration System
-toc_label: Stereo VIO
-tech: Stereo VIO · Tightly Coupled Wheel Pre-Integration · Square-Root QR Marginalization (FP32) · Multi-Temp & Schur Self-Calibration
+toc_label: Stereo VIO & Calibration
+tech: TI TDA4 Stereo VIO · QR Marginalization (FP32) · Factory Calibration Fixtures & Specs · Schur Self-Calibration · MEMS IMU & 8D Quality
 media_layout: pair
 media:
   - type: loop_video
@@ -22,8 +22,9 @@ media:
     aria_label: Automated factory calibration station for stereo and multi-sensor modules
 ---
 
-- **Tightly Coupled Automotive Stereo VIO & Data-Driven Iteration:** Architected the production sliding-window nonlinear optimization backend tightly coupling stereo vision, IMU, and wheel-odometry pre-integration; introduced Square-Root QR Marginalization to improve numerical conditioning and transition the backend from FP64 to FP32 without accuracy loss; combined FEJ nullspace consistency, robust kernel reweighting, and field-failure recall loops to drive long-tail accuracy and stability.
-- **End-to-End Factory Calibration & Online Self-Calibration:** Led IMU hardware selection and full-pipeline calibration architecture, designing single-sensor divide-and-conquer factory calibration, multi-temperature thermal compensation, and observability-gated (Schur-complement) online self-calibration, alongside production yield gating and long-tail root-cause loops supporting hundreds of thousands of factory-installed vehicles.
+- **TI TDA4 Tightly Coupled Stereo VIO:** Led frontend and backend development for sliding-window stereo/IMU/wheel-odometry VIO; on TI TDA4, combined Square-Root QR Marginalization with FEJ nullspace consistency and robust kernel reweighting to convert the backend from FP64 to FP32, matching trajectory accuracy while reducing single-core CPU usage from 20% to 17% across hundreds of thousands of factory-installed vehicles.
+- **Module-Level Factory & Online Road Self-Calibration:** Owned end-to-end module-level stereo and IMU factory calibration covering site planning, calibration target and mechanical fixture design, solver algorithms, technical specifications, and acceptance criteria; implemented online road self-calibration jointly estimating relative stereo roll/pitch and stereo-IMU extrinsics, with Schur-complement observability checks for safe updates under weak excitation.
+- **Automotive MEMS IMU Qualification & Lifecycle Quality Monitoring:** Led automotive MEMS IMU selection and localization-oriented validation workflows, optimizing BOM cost while preserving localization accuracy; conducted root-cause analysis on long-term thermal and mechanical stress degradation in IMUs and cameras, collaborating with suppliers through the 8D quality process to isolate failure mechanisms and strengthen full-lifecycle sensor validity monitoring.
 
 <!-- obsidian-preview-start -->
 ![Multi-camera optical-flow tracking](assets/vio-tracking-demo.jpg)

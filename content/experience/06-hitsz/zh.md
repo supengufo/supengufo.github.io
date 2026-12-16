@@ -2,7 +2,7 @@
 id: project-campus
 era: era-3
 period: 2018.09 至 2021.01
-role: 控制科学与工程 · 硕士
+role: 控制科学与工程 · 硕士（保送 · NROS 实验室）
 title: 校园低速无人物流车与三维激光 SLAM
 toc_label: 哈工大（深圳）
 tech: 三维激光 SLAM · 多传感器标定 · 大场景闭环重定位 · 实时点云分割

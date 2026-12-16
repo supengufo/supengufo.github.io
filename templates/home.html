@@ -202,6 +202,16 @@
               <p class="archive-identity">{% if locale.about.identity_prefix %}<span lang="en">{{ locale.about.identity_prefix }}</span>{% endif %}{{ locale.about.identity_suffix }}</p>
               <p class="about-story">{{ locale.about.story }}</p>
               <p class="about-credentials">{{ locale.about.credentials }}</p>
+              {%- if locale.about.core_focus_items %}
+              <div class="about-focus" aria-labelledby="focus-title">
+                <h3 id="focus-title" class="about-focus-title">{{ locale.about.core_focus_title }}</h3>
+                <ul class="about-focus-list">
+                  {%- for item in locale.about.core_focus_items %}
+                  <li><strong>{{ item.label }}</strong>{{ item.text }}</li>
+                  {%- endfor %}
+                </ul>
+              </div>
+              {%- endif %}
 
               <div class="about-now" aria-labelledby="now-title">
                 <h3 id="now-title" class="about-now-title"><span class="about-now-dot" aria-hidden="true"></span><span>{{ locale.about.now_title_prefix }}{% if locale.about.now_title_en %}<span lang="en">{{ locale.about.now_title_en }}</span>{% endif %}</span></h3>
